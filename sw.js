@@ -1,6 +1,7 @@
 // Service worker de Pilier : tout est mis en cache pour marcher hors ligne.
-const CACHE = "pilier-v5";
+const CACHE = "pilier-v1.0.0";
 const FILES = [
+  "./prehydrate.js",
   "./assets/button-BVrDykAX.js",
   "./assets/chevron-left-DYPWKxBk.js",
   "./assets/corps-wVZWGLON.js",
