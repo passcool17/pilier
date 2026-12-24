@@ -1,0 +1,785 @@
+{
+ "version": "1.0 (30ba717)",
+ "storageKey": "pilier-v1 (zustand persist, version 9)",
+ "profils": {
+  "homme": {
+   "id": "homme",
+   "label": "Homme",
+   "height": "5'10\"",
+   "heightCm": 178,
+   "weightLb": 160,
+   "weightKg": 73,
+   "frame": "mince et longiligne",
+   "seatedPct": 65,
+   "protein": "120–145 g",
+   "leversTitle": "Leviers longs",
+   "levers": "Bras et jambes plus longs : le même haltère pèse davantage en bout de course. Haut du corps plus patient. Jambes : on monte plus tôt.",
+   "startNote": "Départ : 15 lb, rowing 25 lb.",
+   "rowerWhy": "Tes leviers allongent le bras de levier. 13 n’est pas de la musculation : c’est un cardio lourd. Force = haltères, pompes, tractions.",
+   "pushWhy": "À 160 lb, chaque pompe c’est toi que tu soulèves. Ça, c’est de la musculation.",
+   "progress": [
+    "Même logique : 10 → 15 → 20 → 25 lb. Quand 3 × 12–15 est propre avec 2 reps en réserve, haltère suivant.",
+    "Haut du corps (épaules, développé au sol, rowing) : plus patient. Jambes : on monte plus tôt.",
+    "Pont, gobelet, fentes, RDL : 15 → 20 → 25 lb quand 3 × 12 est propre.",
+    "Si le dos est fatigué un jour de clinique : saute le RDL, garde pont + squat + rowing + gainage.",
+    "Si le dos tire ou que la forme se dégrade, redescends le poids."
+   ],
+   "weights": {
+    "bridge": 15,
+    "goblet": 15,
+    "rdl": 15,
+    "press": 15,
+    "row": 25,
+    "floor": 15,
+    "lunge": 15,
+    "plank": 10
+   }
+  },
+  "fille": {
+   "id": "fille",
+   "label": "Fille",
+   "height": "5'3\"",
+   "heightCm": 160,
+   "weightLb": 100,
+   "weightKg": 45,
+   "frame": "plus courte, plus légère",
+   "seatedPct": 65,
+   "protein": "70–90 g",
+   "leversTitle": "Leviers plus courts",
+   "levers": "Bras et jambes plus courts : le même haltère pèse moins en bout de course. On commence à 10 lb partout, et on y reste tant que 3 × 12 n’est pas facile.",
+   "startNote": "Départ : 10 lb partout.",
+   "rowerWhy": "À 100 lb, le niveau 13 est trop lourd pour le dos. 10–15 min d’un trait, niveau 4 à 6. La force se fait aux haltères légers et aux pompes.",
+   "pushWhy": "À 100 lb, chaque pompe c’est toi que tu soulèves. Moins lourd qu’à 160, la forme compte encore plus.",
+   "progress": [
+    "Départ à 10 lb sur tout, y compris le rowing. Pas les charges de l’homme.",
+    "On monte d’un haltère seulement quand 3 × 12 est propre, avec 2 reps en réserve.",
+    "Épaules, développé au sol, rowing : rester à 10 lb plus longtemps que les jambes.",
+    "Si le dos tire : saute « pencher les hanches », garde pont, squat, rowing, gainage.",
+    "Pompes : 3 séries propres. Pas 120 d’un coup."
+   ],
+   "weights": {
+    "bridge": 10,
+    "goblet": 10,
+    "rdl": 10,
+    "press": 10,
+    "row": 10,
+    "floor": 10,
+    "lunge": 10,
+    "plank": 10
+   }
+  }
+ },
+ "dos": [
+  {
+   "id": "ok",
+   "label": "Ça va",
+   "hint": "Séance normale, si c’est jour haltères."
+  },
+  {
+   "id": "stiff",
+   "label": "Raide",
+   "hint": "RDL sauté — dos raide."
+  },
+  {
+   "id": "hurt",
+   "label": "Mal",
+   "hint": "Séance courte — dos mal. Pas de charnière."
+  }
+ ],
+ "matin": [
+  {
+   "id": "rise",
+   "title": "Sortir du lit",
+   "detail": "Par le côté, pas comme un crunch.",
+   "why": "Le sit-up du matin charge les disques encore raides.",
+   "art": "rise",
+   "setup": "Allongé sur le dos, genoux pliés, pieds au matelas.",
+   "steps": [
+    "Plié les genoux. Roule tout le corps sur le côté, comme une bûche.",
+    "Pousse avec les mains pour t’asseoir au bord. Les jambes descendent ensemble.",
+    "Pause 3 secondes. Puis tu te lèves en poussant avec les jambes, dos long."
+   ],
+   "avoid": "Ne te redresse pas d’un coup, les jambes tendues, comme pour un abdo."
+  },
+  {
+   "id": "walk",
+   "title": "Marche 2 min",
+   "detail": "Dans l’appart, pas pressé. Avant la douche.",
+   "why": "Faire circuler avant de te pencher sous l’eau.",
+   "art": "stand",
+   "setup": "Debout, chaussons si le sol est froid.",
+   "steps": [
+    "Marche lentement dans le corridor ou le salon, 2 minutes.",
+    "Bras relâchés. Regarde devant, pas tes pieds."
+   ],
+   "avoid": "Pas de stretching forcé du bas du dos avant d’avoir marché."
+  },
+  {
+   "id": "catcow",
+   "title": "Dos rond, dos creux",
+   "detail": "À quatre pattes. 8 fois, lentement. On dit aussi chat-vache.",
+   "why": "Huiler les lombaires sans les étirer à froid.",
+   "art": "plank",
+   "setup": "À quatre pattes au tapis. Mains sous les épaules, genoux sous les hanches.",
+   "steps": [
+    "Expire : arrondis le dos vers le plafond, tête basse (le chat).",
+    "Inspire : laisse le ventre descendre un peu, regard vers l’avant (la vache). Petit creux, pas un grand pont.",
+    "Alternez 8 fois, lentement."
+   ],
+   "avoid": "Ne jette pas la tête en arrière. Ne force pas le creux lombaire."
+  },
+  {
+   "id": "bridge",
+   "title": "Pont à vide",
+   "detail": "Allongé, bassin vers le plafond. 2 × 10. Sans haltère.",
+   "why": "Les fessiers doivent lever le bassin, pas le bas du dos.",
+   "art": "bridge",
+   "setup": "Sur le dos, genoux pliés, pieds à plat largeur de hanches, bras au sol.",
+   "steps": [
+    "Serre les fessiers et lève le bassin jusqu’à aligner genoux, hanches, épaules.",
+    "2 secondes en haut. Redesends lentement, vertèbre par vertèbre.",
+    "2 séries de 10. Pas de poids le matin."
+   ],
+   "avoid": "Ne cambrer pas le bas du dos. Les côtes restent basses."
+  },
+  {
+   "id": "birddog",
+   "title": "À quatre pattes, bras + jambe",
+   "detail": "On dit aussi bird-dog. 6 par côté. Bassin immobile.",
+   "why": "Gainage qui protège les lombaires. Mieux qu’un crunch.",
+   "art": "plank",
+   "setup": "À quatre pattes. Dos plat, comme un plateau.",
+   "steps": [
+    "Tends un bras vers l’avant et la jambe opposée vers l’arrière, en même temps.",
+    "Garde le bassin droit — pas de bascule. 2 secondes. Reviens.",
+    "Change de côté. 6 de chaque."
+   ],
+   "avoid": "Ne lève pas la jambe plus haut que la hanche. Le dos ne doit pas se tordre."
+  },
+  {
+   "id": "knight",
+   "title": "Genou au sol, hanche ouverte",
+   "detail": "On dit aussi fente du chevalier. 20 sec / côté.",
+   "why": "Les fléchisseurs de hanche tirent sur le bas du dos au réveil.",
+   "art": "lunge",
+   "setup": "Un genou au tapis, l’autre pied devant, tibia à peu près vertical.",
+   "steps": [
+    "Bassin poussé doucement vers l’avant. Tronc haut, pas penché.",
+    "Tu dois sentir l’avant de la hanche du genou au sol. 20 secondes.",
+    "Change de jambe."
+   ],
+   "avoid": "Pas une bataille. Si ça pince le bas du dos, recule le bassin."
+  }
+ ],
+ "douche": {
+  "conseils": [
+   {
+    "title": "Ne te plie pas en deux",
+    "detail": "Pour les pieds et les mollets : pied sur le rebord ou un tabouret. Charnière de hanche, dos long."
+   },
+   {
+    "title": "L’eau n’est pas le problème",
+    "detail": "C’est le pencher. Reste haut. Si tu ramasses le savon, fléchis les genoux."
+   },
+   {
+    "title": "Après",
+    "detail": "Pas de rester voûté à s’essuyer. Essuie une jambe à la fois, pied surélevé."
+   }
+  ]
+ },
+ "exercices": [
+  {
+   "id": "goblet",
+   "name": "Squat, haltère à la poitrine",
+   "short": "Squat",
+   "group": "Jambes · fessiers",
+   "kind": "dumbbell",
+   "region": "lower",
+   "perSide": false,
+   "rounds": 3,
+   "repsMin": 10,
+   "repsMax": 15,
+   "cue": "Haltère collée à la poitrine. Tu t’assieds vers l’arrière.",
+   "rom": "Stop quand les hanches passent un peu sous les genoux. Pas besoin d’aller au fond.",
+   "notes": "On dit aussi goblet squat : tu tiens l’haltère comme une coupe contre la poitrine.",
+   "why": "Jambes et tronc, sans casser le dos.",
+   "setup": "Debout, pieds un peu plus larges que les hanches, pointes légèrement ouvertes. Une haltère verticale, collée à la poitrine, coudes vers le bas.",
+   "steps": [
+    "Inspire. Recule le bassin comme pour t’asseoir sur une chaise.",
+    "Genoux dans l’axe des pieds. Poitrine haute.",
+    "Dès que les hanches passent un peu sous les genoux, pousse le sol et reviens. 10 à 15 fois."
+   ],
+   "avoid": "Ne ronde pas le dos. N’allez pas trop bas si le dos est déjà fatigué.",
+   "skipIfLowBack": false,
+   "fasterProgress": true
+  },
+  {
+   "id": "row",
+   "name": "Tirer un haltère, un bras",
+   "short": "Tirage",
+   "group": "Haut du dos · posture",
+   "kind": "dumbbell",
+   "region": "upper",
+   "perSide": true,
+   "rounds": 3,
+   "repsMin": 10,
+   "repsMax": 10,
+   "cue": "Main sur une chaise. Coude qui tire vers la hanche.",
+   "rom": "L’haltère part du bas, près de la jambe, et monte jusqu’à la hanche.",
+   "notes": "L’appui sur la chaise protège les lombaires. Le buste penché libre tire dessus.",
+   "why": "Redresse le haut du dos que la chaise arrondit.",
+   "setup": "Chaise devant toi. Une main sur le dossier, le pied du même côté un peu avancé. Haltère dans l’autre main, bras long.",
+   "steps": [
+    "Dos plat, regard au sol un peu devant. Pas de tête levée.",
+    "Tire l’haltère vers la hanche : le coude rase le corps.",
+    "2 secondes. Redesends. 10 fois, puis change de côté."
+   ],
+   "avoid": "Ne tourne pas le tronc. Ne te penche pas sans l’appui de la chaise.",
+   "skipIfLowBack": false,
+   "fasterProgress": false
+  },
+  {
+   "id": "rdl",
+   "name": "Pencher les hanches",
+   "short": "Hanches",
+   "group": "Ischios · fessiers · dos",
+   "kind": "dumbbell",
+   "region": "lower",
+   "perSide": false,
+   "rounds": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "cue": "Le bassin recule. Le dos reste long. On dit aussi RDL.",
+   "rom": "Haltères jusqu’au milieu des tibias seulement. Pas le plancher.",
+   "notes": "Ce n’est pas un arrondi du dos. Imagine fermer une portière de voiture avec les fesses.",
+   "why": "Arrière des cuisses et fessiers, sans plier le dos.",
+   "setup": "Debout, haltères le long des cuisses, paumes vers toi. Genoux très légèrement pliés — ils bougent peu.",
+   "steps": [
+    "Pousse le bassin vers l’arrière. Le buste penche, dos plat, haltères collées aux jambes.",
+    "Stop au milieu des tibias. Tu dois sentir l’arrière des cuisses.",
+    "Serre les fessiers pour te redresser. 8 à 12 fois. Si le dos est raide ce matin : saute cet exercice."
+   ],
+   "avoid": "Jamais le dos rond. Ne cherche pas le sol — tes bras sont longs, ça irait trop bas.",
+   "skipIfLowBack": true,
+   "fasterProgress": true
+  },
+  {
+   "id": "press",
+   "name": "Pousser au-dessus de la tête, assis",
+   "short": "Épaules",
+   "group": "Épaules",
+   "kind": "dumbbell",
+   "region": "upper",
+   "perSide": false,
+   "rounds": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "cue": "Dos collé au dossier. Pousse les haltères vers le plafond.",
+   "rom": "De l’épaule jusqu’à bras presque tendus, sans claquer les coudes.",
+   "notes": "Assis, plus sûr pour le dos. 15 lb, c’est déjà sérieux avec tes bras longs.",
+   "why": "Épaules, dos calé — tu ne compenseras pas avec les lombaires.",
+   "setup": "Assis sur une chaise avec dossier. Dos collé. Haltères à hauteur d’épaules, paumes vers l’avant ou légèrement vers toi.",
+   "steps": [
+    "Pousse vers le plafond jusqu’à ce que les bras soient presque tendus.",
+    "Redescends à l’épaule, contrôlé. 8 à 12 fois."
+   ],
+   "avoid": "Ne cambre pas le bas du dos pour aider. Ne bloque pas les coudes d’un coup.",
+   "skipIfLowBack": false,
+   "fasterProgress": false
+  },
+  {
+   "id": "lunge",
+   "name": "Grand pas en arrière",
+   "short": "Fentes",
+   "group": "Jambes · hanches",
+   "kind": "dumbbell",
+   "region": "lower",
+   "perSide": true,
+   "rounds": 3,
+   "repsMin": 8,
+   "repsMax": 8,
+   "cue": "Un gros pas derrière. Le genou avant reste au-dessus du pied.",
+   "rom": "Le genou arrière s’approche du sol sans s’écraser. Tronc haut.",
+   "notes": "On dit aussi fentes arrière. Une jambe à la fois.",
+   "why": "Ouvre les hanches après la chaise, sans squat profond.",
+   "setup": "Debout, haltères le long du corps (ou une seule à la poitrine). Espace derrière toi.",
+   "steps": [
+    "Gros pas en arrière avec un pied. Le genou avant reste au-dessus du pied avant.",
+    "Le genou arrière descend vers le sol, sans taper. Tronc droit.",
+    "Pousse dans le pied avant pour revenir. 8 fois, puis l’autre jambe."
+   ],
+   "avoid": "Ne plonge pas le buste en avant. Le genou avant ne part pas vers l’intérieur.",
+   "skipIfLowBack": false,
+   "fasterProgress": true
+  },
+  {
+   "id": "floor",
+   "name": "Pousser allongé au sol",
+   "short": "Poitrine",
+   "group": "Poitrine · triceps",
+   "kind": "dumbbell",
+   "region": "upper",
+   "perSide": false,
+   "rounds": 3,
+   "repsMin": 8,
+   "repsMax": 12,
+   "cue": "Sur le dos. Haltères au-dessus de la poitrine. Coudes à 45°.",
+   "rom": "Le sol arrête tes coudes — c’est voulu. Pas besoin d’aller plus bas.",
+   "notes": "On dit aussi floor press. Option : pompes à la place, pas en plus.",
+   "why": "Poitrine et triceps, sans cambrer comme sur un banc.",
+   "setup": "Allongé au sol, genoux pliés. Haltères au-dessus de la poitrine, bras tendus. Coudes à mi-chemin entre le corps et l’équerre.",
+   "steps": [
+    "Descends jusqu’à ce que les coudes touchent le sol.",
+    "Pousse vers le plafond. 8 à 12 fois."
+   ],
+   "avoid": "Ne cambre pas le bas du dos pour soulever plus. Fesses au sol.",
+   "skipIfLowBack": false,
+   "fasterProgress": false
+  },
+  {
+   "id": "bridge",
+   "name": "Pont fessier",
+   "short": "Pont",
+   "group": "Fessiers · hanches",
+   "kind": "dumbbell",
+   "region": "lower",
+   "perSide": false,
+   "rounds": 3,
+   "repsMin": 10,
+   "repsMax": 12,
+   "cue": "Haltère en travers des deux hanches, dans le pli. Les deux mains.",
+   "rom": "L’axe du poids est perpendiculaire au tronc, en travers, sur les deux hanches à la fois. En haut : bassin vers le plafond, côtes basses, 1 seconde.",
+   "notes": "Serviette pliée dans le pli. Un disque de chaque côté du bassin. Tu tiens les deux bouts, pas une seule poignée.",
+   "why": "Les fessiers finissent le travail, une fois squat et charnière faits. L’échauffement les a déjà réveillés.",
+   "setup": "Sur le dos, genoux pliés, pieds à plat. Serviette pliée dans le pli de hanche, là où la cuisse rejoint le bas-ventre. Haltère en travers : un disque de chaque côté du bassin. Les deux mains tiennent les deux bouts.",
+   "steps": [
+    "L’axe du poids reste perpendiculaire au tronc, sur les deux hanches à la fois.",
+    "Serre les fessiers. Bassin vers le plafond, côtes basses. Pause 1 seconde.",
+    "Redescends lentement. 10 à 12 fois."
+   ],
+   "avoid": "Pas sur le pubis. Pas trop haut sur le ventre. Pas une seule poignée. Pas de grand creux lombaire.",
+   "skipIfLowBack": false,
+   "fasterProgress": true
+  },
+  {
+   "id": "plank",
+   "name": "Gainage : à quatre pattes, ou planche",
+   "short": "Gainage",
+   "group": "Core",
+   "kind": "hold",
+   "region": "core",
+   "perSide": false,
+   "rounds": 3,
+   "repsMin": 20,
+   "repsMax": 40,
+   "cue": "Si le dos est raide : à quatre pattes (bird-dog). Sinon : planche.",
+   "rom": "20 à 40 secondes. Bassin ni trop haut ni trop bas.",
+   "notes": "Bird-dog = à quatre pattes, bras et jambe opposés. Planche = appui avant-bras et orteils, corps en ligne.",
+   "why": "Tenir le milieu sans casser les lombaires. Mieux qu’un crunch.",
+   "setup": "Dos raide : à quatre pattes. Dos calme : avant-bras au sol, coudes sous les épaules, orteils au sol.",
+   "steps": [
+    "Quatre pattes : tends un bras et la jambe opposée, 20–40 s en changeant de côté.",
+    "Planche : corps en planche de la tête aux talons. Serre les fessiers. 20–40 s.",
+    "3 tenues. Respire."
+   ],
+   "avoid": "Fesses trop hautes ou dos qui s’affaisse. Pas de bascule du bassin.",
+   "skipIfLowBack": false,
+   "fasterProgress": false
+  }
+ ],
+ "duos": [
+  [
+   "goblet",
+   "row"
+  ],
+  [
+   "rdl",
+   "press"
+  ],
+  [
+   "lunge",
+   "floor"
+  ],
+  [
+   "bridge",
+   "plank"
+  ]
+ ],
+ "adaptation": {
+  "stiff": [
+   "goblet",
+   "row",
+   "lunge",
+   "press",
+   "bridge",
+   "floor",
+   "plank"
+  ],
+  "hurt": [
+   "goblet (charge -1 cran)",
+   "row",
+   "bridge",
+   "press",
+   "plank (quatre pattes seulement)"
+  ]
+ },
+ "repos": {
+  "duo": "30 s entre A et B, 60 s après le tour (mal: 40/75)"
+ },
+ "echauffements": [
+  {
+   "id": "walk",
+   "title": "Marche sur place",
+   "detail": "2 minutes, rythme facile.",
+   "why": "Faire monter le sang sans charger le dos.",
+   "durationSec": 120,
+   "art": "stand",
+   "steps": [
+    "Marche sur place ou dans la pièce, 2 minutes. Pas de jumping jacks si le dos est raide."
+   ]
+  },
+  {
+   "id": "mobility",
+   "title": "Mobilité",
+   "detail": "Hanches, épaules, dos rond/dos creux.",
+   "why": "Huiler hanches, épaules et colonne avant les haltères.",
+   "durationSec": null,
+   "art": "plank",
+   "steps": [
+    "Cercles de hanches : 8 par côté, debout, bassin qui dessine un cercle.",
+    "Grands cercles de bras, bras longs : 8 en avant, 8 en arrière.",
+    "À quatre pattes : dos rond puis petit creux, 8 fois (chat-vache)."
+   ]
+  },
+  {
+   "id": "bw-squat",
+   "title": "Mini-squats sans poids",
+   "detail": "8 fois. Comme t’asseoir, pas plus bas que ça.",
+   "why": "Répéter le squat, à vide : cuisses, fessiers, genoux.",
+   "durationSec": null,
+   "art": "goblet",
+   "pour": [
+    "goblet"
+   ],
+   "steps": [
+    "Pieds largeur de hanches. Recule le bassin. Hanches un peu sous les genoux, puis tu remontes. 8 fois."
+   ]
+  },
+  {
+   "id": "wall-push",
+   "title": "Pompes contre le mur",
+   "detail": "10 fois, puis 10 omoplates serrées.",
+   "why": "Réveiller poitrine, triceps, épaules et haut du dos avant de pousser et de tirer.",
+   "durationSec": null,
+   "art": "pushup",
+   "pour": [
+    "row",
+    "press",
+    "floor"
+   ],
+   "steps": [
+    "Mains au mur à hauteur d’épaules, pieds un pas en arrière, corps droit. Poitrine vers le mur, coudes à ~45°, puis pousse. 10 fois.",
+    "Debout, bras devant toi : tire les coudes vers l’arrière et serre les omoplates 2 secondes, comme le tirage. 10 fois."
+   ]
+  },
+  {
+   "id": "hinge",
+   "title": "Charnière à vide",
+   "detail": "8 fois. Mains sur les hanches, dos long.",
+   "why": "Répéter « pencher les hanches » sans poids : l’arrière des cuisses s’allonge, le dos reste plat.",
+   "durationSec": null,
+   "art": "rdl",
+   "pour": [
+    "rdl"
+   ],
+   "steps": [
+    "Debout, genoux un peu pliés, mains sur les hanches. Recule le bassin, le buste penche, dos plat. Stop dès que l’arrière des cuisses tire, puis serre les fessiers pour remonter. 8 fois."
+   ]
+  },
+  {
+   "id": "bridge-act",
+   "title": "Pont sans haltère",
+   "detail": "1 × 10. Bassin vers le plafond.",
+   "why": "Réveiller les fessiers avant de les charger.",
+   "durationSec": null,
+   "art": "bridge",
+   "pour": [
+    "bridge"
+   ],
+   "steps": [
+    "Sur le dos, genoux pliés. Lève le bassin, 10 fois, 2 secondes en haut. Pas de poids."
+   ]
+  },
+  {
+   "id": "knight",
+   "title": "Genou au sol, hanche ouverte",
+   "detail": "30 sec / côté. Le bassin avance et recule doucement.",
+   "why": "Ouvrir l’avant de la hanche avant les fentes, sans tenir un étirement à froid.",
+   "durationSec": 30,
+   "art": "lunge",
+   "pour": [
+    "lunge"
+   ],
+   "steps": [
+    "Un genou au sol, l’autre pied devant, tronc haut. Avance doucement le bassin 2 secondes, recule, et recommence pendant 30 sec. Change de côté."
+   ]
+  }
+ ],
+ "etirements": [
+  {
+   "id": "quads",
+   "title": "Avant de cuisse, debout",
+   "detail": "Main sur une chaise, talon vers la fesse.",
+   "why": "Le squat et les fentes ont travaillé l’avant des cuisses.",
+   "pour": [
+    "goblet",
+    "lunge"
+   ],
+   "steps": [
+    "Une main sur le dossier d’une chaise. Attrape la cheville (ou le pantalon) et amène le talon vers la fesse. Genoux côte à côte, fessier serré pour ne pas creuser le dos. 20 sec / côté."
+   ]
+  },
+  {
+   "id": "hams",
+   "title": "Arrière de cuisse, léger",
+   "detail": "Jambe tendue, hanches reculées, dos long.",
+   "why": "« Pencher les hanches » a travaillé l’arrière des cuisses. Souple, pas un étirement forcé du bas du dos.",
+   "pour": [
+    "rdl"
+   ],
+   "steps": [
+    "Pied sur une marche basse. Bassin recule, dos plat. Tu sens l’arrière de cuisse — stop si le dos tire. 20 sec / côté."
+   ]
+  },
+  {
+   "id": "back",
+   "title": "Haut du dos et dorsaux",
+   "detail": "Mains loin devant, puis une main au cadre de porte.",
+   "why": "Le tirage a travaillé le haut du dos et le grand dorsal.",
+   "pour": [
+    "row"
+   ],
+   "steps": [
+    "Debout, mains jointes, bras tendus devant. Pousse les mains loin et arrondis le haut du dos, pas le bas. 20 sec.",
+    "Une main au cadre de porte, à hauteur de tête, bras long. Recule un peu les hanches et laisse l’aisselle s’ouvrir. 20 sec / côté."
+   ]
+  },
+  {
+   "id": "shoulders",
+   "title": "Épaules et triceps",
+   "detail": "Bras croisé devant, puis main derrière la tête.",
+   "why": "Pousser au-dessus de la tête et au sol a travaillé épaules et triceps.",
+   "pour": [
+    "press",
+    "floor"
+   ],
+   "steps": [
+    "Bras tendu croisé devant la poitrine, l’autre main tire doucement au-dessus du coude. 15 sec / côté.",
+    "Main derrière la tête, coude vers le plafond, l’autre main pousse doucement le coude. 15 sec / côté. Côtes basses, pas de creux dans le dos."
+   ]
+  },
+  {
+   "id": "chest",
+   "title": "Poitrine dans l’encadrement",
+   "detail": "Avant-bras au chambranle, buste qui tourne un peu.",
+   "why": "Pousser a travaillé la poitrine, et l’assis rentre les épaules. On les ouvre.",
+   "pour": [
+    "floor",
+    "press"
+   ],
+   "steps": [
+    "Avant-bras contre le cadre de porte, coude à 90°. Tourne un peu le buste à l’opposé. 20 sec / côté."
+   ]
+  },
+  {
+   "id": "flexors",
+   "title": "Avant de la hanche",
+   "detail": "Genou au sol, bassin en avant. Doucement.",
+   "why": "Les fentes et la chaise raccourcissent l’avant de la hanche. On l’allonge, sans forcer.",
+   "pour": [
+    "lunge"
+   ],
+   "steps": [
+    "Un genou au sol. Pousse le bassin en avant. 20 sec / côté."
+   ]
+  },
+  {
+   "id": "hips",
+   "title": "Fessier (figure 4)",
+   "detail": "Allongé, cheville sur le genou opposé.",
+   "why": "Relâcher les fessiers après squat, pont et fentes.",
+   "pour": [
+    "goblet",
+    "bridge",
+    "lunge",
+    "rdl"
+   ],
+   "steps": [
+    "Sur le dos. Une cheville sur le genou opposé. Attrape la cuisse du dessous et tire un peu vers toi.",
+    "Tu dois sentir le fessier de la jambe croisée. Pas le bas du dos. 20 sec, puis change de côté."
+   ]
+  }
+ ],
+ "apresSeance": [
+  {
+   "id": "water",
+   "title": "Eau",
+   "detail": "Un grand verre maintenant. Continuer à boire le reste de la journée.",
+   "why": "Haltères + journée assise : le dos récupère mieux hydraté."
+  },
+  {
+   "id": "protein",
+   "title": "Protéines",
+   "detail": "25–35 g dans les 2–3 heures. Rien dont le sucre est le premier ingrédient.",
+   "why": "Réparer le muscle. Le soir compte encore."
+  },
+  {
+   "id": "stack",
+   "title": "Tes suppléments",
+   "detail": "Ceux que tu prends déjà. Rien de nouveau à ajouter ici.",
+   "why": "La séance rappelle. Elle n’invente pas une pile."
+  }
+ ],
+ "rameur": {
+  "machine": "Rameur magnétique DMASUN",
+  "capacityLb": 350,
+  "levels": 16,
+  "defaultLevel": 7,
+  "levelMin": 6,
+  "levelMax": 8,
+  "spm": "20–24 coups / min",
+  "durations": [
+   12,
+   15,
+   18,
+   20
+  ],
+  "restDefaultMin": 15,
+  "workDefaultMin": 12,
+  "targetCount": 500,
+  "targetCountMax": 700,
+  "old": {
+   "minutes": 51,
+   "count": 2000,
+   "level": 13,
+   "dist": 6.93,
+   "cal": 1386
+  }
+ },
+ "kundalini": {
+  "name": "Sadhana",
+  "url": "https://rocket-wolf-cherry-lion.grok.me",
+  "duration": "18–25 min (semaine 1)"
+ },
+ "chargesDepart": {
+  "bridge": 15,
+  "goblet": 15,
+  "rdl": 15,
+  "press": 15,
+  "row": 25,
+  "floor": 15,
+  "lunge": 15,
+  "plank": 10
+ },
+ "audio": [
+  "c-bridge.mp3",
+  "c-floor.mp3",
+  "c-goblet.mp3",
+  "c-lunge.mp3",
+  "c-plank.mp3",
+  "c-press.mp3",
+  "c-rdl.mp3",
+  "c-row.mp3",
+  "compris.mp3",
+  "etirements.mp3",
+  "hello.mp3",
+  "hold-done.mp3",
+  "home-done.mp3",
+  "home-free.mp3",
+  "home-go.mp3",
+  "home-hurt.mp3",
+  "home-matin.mp3",
+  "home-open.mp3",
+  "home-stiff.mp3",
+  "intro.mp3",
+  "kg-10.mp3",
+  "kg-15.mp3",
+  "kg-20.mp3",
+  "kg-25.mp3",
+  "m-bird.mp3",
+  "m-bridge.mp3",
+  "m-catcow.mp3",
+  "m-knight.mp3",
+  "m-rise.mp3",
+  "m-shower.mp3",
+  "m-walk.mp3",
+  "n-bridge.mp3",
+  "n-floor.mp3",
+  "n-goblet.mp3",
+  "n-lunge.mp3",
+  "n-plank.mp3",
+  "n-press.mp3",
+  "n-rdl.mp3",
+  "n-row.mp3",
+  "pas-encore.mp3",
+  "r-10-15.mp3",
+  "r-10.mp3",
+  "r-20.mp3",
+  "r-8-12.mp3",
+  "r-8.mp3",
+  "rest.mp3",
+  "rien.mp3",
+  "saute.mp3",
+  "serie-1.mp3",
+  "serie-2.mp3",
+  "serie-3.mp3",
+  "ten.mp3",
+  "w-bridge.mp3",
+  "w-cooldown.mp3",
+  "w-floor.mp3",
+  "w-goblet.mp3",
+  "w-home.mp3",
+  "w-intro.mp3",
+  "w-lunge.mp3",
+  "w-morning.mp3",
+  "w-plank.mp3",
+  "w-press.mp3",
+  "w-rdl.mp3",
+  "w-row.mp3",
+  "w-warmup.mp3",
+  "warmup-mal.mp3",
+  "warmup-normal.mp3",
+  "warmup-raide.mp3"
+ ],
+ "clipsSens": {
+  "n-<exercice>": "nom du mouvement",
+  "c-<exercice>": "consigne",
+  "w-<exercice|intro|warmup|cooldown|morning|home>": "pourquoi",
+  "m-<rise|walk|catcow|bridge|bird|knight>": "matin: titre + place-toi + 1re étape",
+  "m-shower": "douche",
+  "r-8|r-8-12|r-10|r-10-15|r-20": "répétitions (r-20 = tenir 20 s)",
+  "serie-1..3": "numéro de série",
+  "kg-10..25": "haltère en lb",
+  "warmup-normal|raide|mal": "échauffement selon le dos",
+  "etirements": "étirements",
+  "intro": "début séance",
+  "rest": "repos",
+  "hold-done": "tenue finie",
+  "ten": "10 secondes",
+  "saute": "mouvement sauté",
+  "rien": "rien à sauter",
+  "pas-encore": "pas encore",
+  "compris": "commande non comprise",
+  "hello": "?",
+  "home-open|matin|go|stiff|hurt|done|free": "accueil"
+ },
+ "textesEcrans": {
+  "home": "Plein écran\n\nJEUDI\n\nBonjour.\n\nLE DOS, LÀ\n\nÇa va\nRaide\nMal\n\nUn tap. Ça décide la séance.\n\nMATIN\n\nÀ faire\n\nSÉANCE\n\nPas aujourd’hui\n\nDÉPART\nARRIVÉE\n\nSEMAINE 1 / 8 · 0/3 SÉANCES\n\nD’abord, le matin\n\n6 minutes pour les lombaires. Avant la douche, avant les haltères.\n\nCommencer — 6 min\nCette semaine\n\nlun · mer · ven\n\nL\n21\nM\n22\nM\n23\nJ\n24\nV\n25\nS\n26\nD\n27\nAussi, si tu veux\n\nJour libre. Rien d’obligatoire ici.\n\nRameur\n\n12–15 min, niveau 6–8\n\nPompes\n\nPas 120 tous les soirs\n\nTractions\n\nDos frais. 3 × 1–5, ou 20–30 s\n\nSadhana\n\n18–25 min (semaine 1). Colonne et souffle.\n\nOuvrir\nMarquer fait\nComment faire chaque mouvement\nHomme\n5'10\" · 160 lb\nFille\n5'3\" · 100 lb\n\nASSISTANT\n\nAllume la voix. Ensuite tu n’as plus à toucher l’écran.\n\nVoix\nRépète\n\nSuivant · répète · pourquoi · saute · silence\n\nDépart : 15 lb, rowing 25 lb. Protéines 120–145 g / jour. mince et longiligne.\n\nJour\nMatin\nSéance\nJournal",
+  "matin/": "Plein écran\n\nASSISTANT\n\nAllume la voix. Ensuite tu n’as plus à toucher l’écran.\n\nVoix\nRépète\n\nSuivant · répète · pourquoi · saute · silence\n\nGESTE 1 / 6\n\nSortir du lit\n\nPar le côté, pas comme un crunch.\n\nDÉPART\nARRIVÉE\n\nPLACE-TOI\n\nAllongé sur le dos, genoux pliés, pieds au matelas.\n\nFAIS ÇA\n\n1.\nPlié les genoux. Roule tout le corps sur le côté, comme une bûche.\n2.\nPousse avec les mains pour t’asseoir au bord. Les jambes descendent ensemble.\n3.\nPause 3 secondes. Puis tu te lèves en poussant avec les jambes, dos long.\n\nÉvite. Ne te redresse pas d’un coup, les jambes tendues, comme pour un abdo.\n\nPourquoi. Le sit-up du matin charge les disques encore raides.\n\nFait — suivant\nJour\nMatin\nSéance\nJournal",
+  "seance/": "Plein écran\n\nASSISTANT\n\nAllume la voix. Ensuite tu n’as plus à toucher l’écran.\n\nVoix\nRépète\n\nSuivant · répète · pourquoi · saute · silence\n\nSÉANCE HALTÈRES\n\nUn mouvement après l’autre.\n\n8 mouvements, par deux. Une série de l’un, une série de l’autre, 3 fois, puis le duo suivant. 30 s entre les deux, 1 minute après chaque tour.\n\n01\n\nÉchauffement\n\n02\n\n8 mouvements\n\n01 · duo 1\n\nSquat, haltère à la poitrine\n\n3 séries · 10–15\n\n02 · duo 1\n\nTirer un haltère, un bras\n\n3 séries · 10–10 / côté\n\n03 · duo 2\n\nPencher les hanches\n\n3 séries · 8–12\n\n04 · duo 2\n\nPousser au-dessus de la tête, assis\n\n3 séries · 8–12\n\n05 · duo 3\n\nGrand pas en arrière\n\n3 séries · 8–8 / côté\n\n06 · duo 3\n\nPousser allongé au sol\n\n3 séries · 8–12\n\n07 · duo 4\n\nPont fessier\n\n3 séries · 10–12\n\n08 · duo 4\n\nGainage : à quatre pattes, ou planche\n\n3 fois, tenir 20–40 s\n\nCommencer l’échauffement\nJour\nMatin\nSéance\nJournal",
+  "guide/": "Plein écran\n\nPOURQUOI\n\nLe plan, en clair.\n\nQUOI\n\nChaque matin : 6 min lombaires, puis douche sans te plier. 3 séances haltères. Options ensuite.\n\nQUAND\n\nAu lever, avant la douche. Tous les jours. Haltères lundi, mercredi et vendredi. Jamais deux jours de suite.\n\nPOURQUOI\n\nLa nuit, le bas du dos raidit. La douche te fait te pencher — c’est la flexion qui pique, pas l’eau.\n\nDÉPART\nARRIVÉE\n\nOBJECTIF N°1\n\nMoins mal au lever. Moins mal sous la douche.\n\nGabarit\n5'10\" · 160 lb\nJournée\n65 % assis\nFréquence\nlun · mer · ven\nMatin\n6 min, tous les jours\nLever et douche\nSors du lit par le côté. Pas de crunch.\n6 min : marche, chat-vache, pont à vide, bird-dog, chevalier léger. Puis tu te laves.\nDouche : pied sur le rebord. Charnière de hanche. L’eau n’est pas le problème — c’est le pencher.\nSi ça descend dans la jambe ou engourdit : un professionnel d’abord.\nLeviers longs\n\nBras et jambes plus longs : le même haltère pèse davantage en bout de course. Haut du corps plus patient. Jambes : on monte plus tôt. Environ 65 % assis : on active les fessiers, on ouvre les fléchisseurs, on tire un peu plus le haut du dos.\n\nPont fessier : haltère en travers, perpendiculaire au tronc, un disque de chaque côté du bassin, serviette dans le pli. Les deux mains aux deux bouts. Pas sur le pubis, pas trop haut sur le ventre.\nGoblet : hanches un peu sous les genoux, dos plat. Pas besoin d’aller au fond.\nRDL : milieu des tibias, haltères collées. Pas le plancher.\nRowing : main d’appui sur une chaise. Le buste penché libre tire sur les lombaires.\nProgression\n01\n\nMême logique : 10 → 15 → 20 → 25 lb. Quand 3 × 12–15 est propre avec 2 reps en réserve, haltère suivant.\n\n02\n\nHaut du corps (épaules, développé au sol, rowing) : plus patient. Jambes : on monte plus tôt.\n\n03\n\nPont, gobelet, fentes, RDL : 15 → 20 → 25 lb quand 3 × 12 est propre.\n\n04\n\nSi le dos est fatigué un jour de clinique : saute le RDL, garde pont + squat + rowing + gainage.\n\n05\n\nSi le dos tire ou que la forme se dégrade, redescends le poids.\n\nLes huit mouvements\nDÉPART\nARRIVÉE\n\nSquat, haltère à la poitrine\n\n3 × 10–15\n\nPLACE-TOI\n\nDebout, pieds un peu plus larges que les hanches, pointes légèrement ouvertes. Une haltère verticale, collée à la poitrine, coudes vers le bas.\n\nFAIS ÇA\n\n1.\nInspire. Recule le bassin comme pour t’asseoir sur une chaise.\n2.\nGenoux dans l’axe des pieds. Poitrine haute.\n3.\nDès que les hanches passent un peu sous les genoux, pousse le sol et reviens. 10 à 15 fois.\n\nÉvite. Ne ronde pas le dos. N’allez pas trop bas si le dos est déjà fatigué.\n\nPourquoi. Jambes et tronc, sans casser le dos.\n\nDÉPART\nARRIVÉE\n\nTirer un haltère, un bras\n\n3 × 10–10 / côté\n\nPLACE-TOI\n\nChaise devant toi. Une main sur le dossier, le pied du même côté un peu avancé. Haltère dans l’autre main, bras long.\n\nFAIS ÇA\n\n1.\nDos plat, regard au sol un peu devant. Pas de tête levée.\n2.\nTire l’haltère vers la hanche : le coude rase le corps.\n3.\n2 secondes. Redesends. 10 fois, puis change de côté.\n\nÉvite. Ne tourne pas le tronc. Ne te penche pas sans l’appui de la chaise.\n\nPourquoi. Redresse le haut du dos que la chaise arrondit.\n\nDÉPART\nARRIVÉE\n\nPencher les hanches\n\n3 × 8–12\n\nPLACE-TOI\n\nDebout, haltères le long des cuisses, paumes vers toi. Genoux très légèrement pliés — ils bougent peu.\n\nFAIS ÇA\n\n1.\nPousse le bassin vers l’arrière. Le buste penche, dos plat, haltères collées aux jambes.\n2.\nStop au milieu des tibias. Tu dois sentir l’arrière des cuisses.\n3.\nSerre les fessiers pour te redresser. 8 à 12 fois. Si le dos est raide ce matin : saute cet exercice.\n\nÉvite. Jamais le dos rond. Ne cherche pas le sol — tes bras sont longs, ça irait trop bas.\n\nPourquoi. Arrière des cuisses et fessiers, sans plier le dos.\n\nDÉPART\nARRIVÉE\n\nPousser au-dessus de la tête, assis\n\n3 × 8–12\n\nPLACE-TOI\n\nAssis sur une chaise avec dossier. Dos collé. Haltères à hauteur d’épaules, paumes vers l’avant ou légèrement vers toi.\n\nFAIS ÇA\n\n1.\nPousse vers le plafond jusqu’à ce que les bras soient presque tendus.\n2.\nRedescends à l’épaule, contrôlé. 8 à 12 fois.\n\nÉvite. Ne cambre pas le bas du dos pour aider. Ne bloque pas les coudes d’un coup.\n\nPourquoi. Épaules, dos calé — tu ne compenseras pas avec les lombaires.\n\nDÉPART\nARRIVÉE\n\nGrand pas en arrière\n\n3 × 8–8 / côté\n\nPLACE-TOI\n\nDebout, haltères le long du corps (ou une seule à la poitrine). Espace derrière toi.\n\nFAIS ÇA\n\n1.\nGros pas en arrière avec un pied. Le genou avant reste au-dessus du pied avant.\n2.\nLe genou arrière descend vers le sol, sans taper. Tronc droit.\n3.\nPousse dans le pied avant pour revenir. 8 fois, puis l’autre jambe.\n\nÉvite. Ne plonge pas le buste en avant. Le genou avant ne part pas vers l’intérieur.\n\nPourquoi. Ouvre les hanches après la chaise, sans squat profond.\n\nDÉPART\nARRIVÉE\n\nPousser allongé au sol\n\n3 × 8–12\n\nPLACE-TOI\n\nAllongé au sol, genoux pliés. Haltères au-dessus de la poitrine, bras tendus. Coudes à mi-chemin entre le corps et l’équerre.\n\nFAIS ÇA\n\n1.\nDescends jusqu’à ce que les coudes touchent le sol.\n2.\nPousse vers le plafond. 8 à 12 fois.\n\nÉvite. Ne cambre pas le bas du dos pour soulever plus. Fesses au sol.\n\nPourquoi. Poitrine et triceps, sans cambrer comme sur un banc.\n\nDÉPART\nARRIVÉE\n\nPont fessier\n\n3 × 10–12\n\nPLACE-TOI\n\nSur le dos, genoux pliés, pieds à plat. Serviette pliée dans le pli de hanche, là où la cuisse rejoint le bas-ventre. Haltère en travers : un disque de chaque côté du bassin. Les deux mains tiennent les deux bouts.\n\nFAIS ÇA\n\n1.\nL’axe du poids reste perpendiculaire au tronc, sur les deux hanches à la fois.\n2.\nSerre les fessiers. Bassin vers le plafond, côtes basses. Pause 1 seconde.\n3.\nRedescends lentement. 10 à 12 fois.\n\nÉvite. Pas sur le pubis. Pas trop haut sur le ventre. Pas une seule poignée. Pas de grand creux lombaire.\n\nPourquoi. Les fessiers finissent le travail, une fois squat et charnière faits. L’échauffement les a déjà réveillés.\n\nPLANCHE\nQUATRE PATTES\n\nGainage : à quatre pattes, ou planche\n\n3 × 20–40 s\n\nPLACE-TOI\n\nDos raide : à quatre pattes. Dos calme : avant-bras au sol, coudes sous les épaules, orteils au sol.\n\nFAIS ÇA\n\n1.\nQuatre pattes : tends un bras et la jambe opposée, 20–40 s en changeant de côté.\n2.\nPlanche : corps en planche de la tête aux talons. Serre les fessiers. 20–40 s.\n3.\n3 tenues. Respire.\n\nÉvite. Fesses trop hautes ou dos qui s’affaisse. Pas de bascule du bassin.\n\nPourquoi. Tenir le milieu sans casser les lombaires. Mieux qu’un crunch.\n\nDÉPART\nARRIVÉE\nOption rameur\n\nRameur magnétique DMASUN, 16 niveaux. Tes leviers allongent le bras de levier. 13 n’est pas de la musculation : c’est un cardio lourd. Force = haltères, pompes, tractions. Les calories de la console sont fausses.\n\nDÉPART\nARRIVÉE\nDÉPART\nARRIVÉE\nPompes et tractions\n\nQuoi : pompes 3 × 6–12. Tractions menton 3 × 1–5, ou 20–30 s de suspension. Quand : pompes à la place du développé au sol. Tractions un jour où le dos est frais. Pourquoi : À 160 lb, chaque pompe c’est toi que tu soulèves. Ça, c’est de la musculation.\n\nOption Kundalini\n\nSadhana : 18–25 min (semaine 1). Colonne, nombril, souffle. Quand : matin ou jour de repos. Sat Kriya intense + RDL le même jour : non. Écoute le corps.\n\nOuvrir Sadhana\nLendemain\nRoutine du matin, tous les jours. C’est le levier n°1 pour les lombaires.\nÉtirements doux des muscles travaillés : cuisses, ischios légers, haut du dos, épaules, pectoraux, hanches, fessiers.\nPas d’étirement forcé du bas du dos.\nRoutine du matin, tous les jours. C’est le levier n°1 pour les lombaires.\n\nPRÉCAUTION\n\nSi tu as déjà des douleurs au dos ou aux épaules, fais d’abord vérifier par un professionnel avant de charger. Ce n’est pas un avis médical.\n\nJour\nMatin\nSéance\nJournal",
+  "corps/": "Plein écran\n\nPOIDS DU CORPS\n\nPompes et tractions.\nQUOI\nPompes : 3 séries propres, ou un dégressif (ex. 30-30-30-20-10 = 120). Tractions 3 × 1–5.\nQUAND\nJour haltères : pompes à la place du développé au sol, pas en plus. Gros volume (100+) : pas la veille si le dos est déjà fatigué.\nPOURQUOI\nÀ 160 lb, chaque pompe c’est toi que tu soulèves. Ça, c’est de la musculation.\nDÉPART\nARRIVÉE\n\nPOMPES\n\nPompes\n\nPLACE-TOI\n\nMains au sol, un peu plus larges que les épaules. Orteils au sol. Corps de la tête aux talons.\n\nFAIS ÇA\n\n1.\nSerre les fessiers. Descends la poitrine vers le sol, coudes à ~45° du corps.\n2.\nPousse jusqu’à bras presque tendus. Compte chaque rep où les hanches ne s’affaissent pas.\n3.\nSéries types : 3 × 15–20 propres, ou dégressif (30-30-30-20-10) si tu as le temps et la ligne.\n\nÉvite. Hanches qui s’affaissent — là, ce sont les lombaires qui paient. Coudes pas à 90° vers l’extérieur.\n\nTu as déjà fait 3×30 + 20 + 10 (120). Le quotidien : 3 séries propres 12–20, ligne tendue. Le 120, c’est une fois de temps en temps — pas tous les soirs, et pas la veille d’un RDL si le dos est fatigué.\n\nPourquoi. Poitrine, triceps, gainage — vraie musculation. 120 reps, c’est de la force-endurance, pas du cardio mou.\n\nSérie 1\n0\nSérie 2\n0\nSérie 3\n0\nSérie 4\n0\nSérie 5\n0\n30 · 30 · 30 · 20 · 10\nAjouter une série\nEnregistrer 0 reps\nDÉPART\nARRIVÉE\n\nTRACTIONS\n\nTractions, paumes vers toi\n\nPLACE-TOI\n\nBarre fixe. Prise à largeur d’épaules, paumes vers toi (menton). Pieds dans le vide.\n\nFAIS ÇA\n\n1.\nSerre la barre, épaules basses. Tire jusqu’à ce que le menton passe la barre.\n2.\nDescends lentement, 3 secondes. 1 à 5 fois, 3 séries.\n3.\nSi zéro : pends-toi, ou monte avec les pieds sur une chaise et descends seul.\n\nÉvite. Pas de donner un coup de hanche. Pas si le bas du dos est déjà en colère ce jour-là.\n\nPas encore une traction : pends-toi 20–30 s. Puis descends en 3–5 s d’une chaise. Pas de balancier.\n\nPourquoi. Dos et biceps. Tu soulèves ton propre poids. Ça, c’est de la musculation.\n\nSérie 1\n0\nSérie 2\n0\nSérie 3\n0\nEnregistrer 0 reps\nRetour\nJour\nMatin\nSéance\nJournal",
+  "rameur/": "Plein écran\n\nOPTION RAMEUR\n\nMoins long. Moins lourd.\nDÉPART\nARRIVÉE\n\nTA PHOTO\n\n51 min · 2000 coups · niv. 13\n\nLe chrono pause à chaque arrêt, donc 51 min c’est du temps de rame, pas le temps réel. À 160 lb et 5'10\", 2000 à 13, avec des pauses, c’est trop : dos, hanches, récupération.\n\nQuoi changer\n15–20 min d’un trait. Niveau 6–8. 500–700 coups.\nPourquoi\nTes leviers allongent le bras de levier. 13 n’est pas de la musculation : c’est un cardio lourd. Force = haltères, pompes, tractions.\n\nDIST 6.93 et CAL 1386 : la console gonfle. Ignore CAL.\n\nQUOI\n15 min continu, niveau 7, 20–24 coups / min. Pas 2000 coups. Pas 13.\nQUAND\nJour libre : 15–20 min. Jour haltères : 12 min, ou saute si tu as fait le RDL.\nPOURQUOI\nUn bloc propre construit plus qu’une heure hachée. Jambes → hanches → bras.\n\nDURÉE D’UN TRAIT\n\n12 min\n15 min\n18 min\n20 min\n\nNIVEAU · VISE 6–8\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n\n13, c’était ton ancien. Laisse-le. Niveau 7 : correct.\n\nDémarrer 15 min sans pause\nNoter l’écran\n\nTIME, COUNT, DIST, CAL — comme sur la console. SPM à 0 à l’arrêt, c’est normal.\n\nTIME MIN\nCOUNT\nDIST\nCAL\nEnregistrer\nC’est le bon format : court, continu, dos long.\nComment ramer\n1. Jambes poussent. 2. Hanches s’ouvrent. 3. Bras tirent vers le bas des côtes.\nRetour : bras, hanches, jambes. Jamais le bas du dos qui s’arrondit.\nSi tu dois t’arrêter, la séance est trop dure : baisse le niveau, pas plus de pauses.\nRetour\nAnnuler\nJour\nMatin\nSéance\nJournal",
+  "journal/": "Plein écran\n\nJOURNAL\n\nCe que tu as fait.\n\nQuoi : haltères, rameur, Kundalini. Quand : lun · mer · ven. Pourquoi : voir si ça tient.\n\nPas encore de séance.\n\nQuoi : haltères, rameur ou Kundalini. Quand : lun · mer · ven. Pourquoi : poser le cycle.\n\nJour\nMatin\nSéance\nJournal"
+ }
+}

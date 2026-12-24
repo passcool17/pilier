@@ -1,18 +1,40 @@
 {
   "name": "Pilier",
   "short_name": "Pilier",
-  "description": "Haltères pour deux gabarits. Trois séances, dos protégé.",
+  "description": "Routine du matin et séances d’haltères guidées pour protéger le bas du dos.",
   "lang": "fr",
   "id": "/pilier/",
-  "start_url": "/pilier/",
-  "scope": "/pilier/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#F1ECE3",
   "theme_color": "#2F4A40",
   "icons": [
-    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Matin",
+      "url": "./#/matin"
+    },
+    {
+      "name": "Séance",
+      "url": "./#/seance"
+    }
   ]
 }

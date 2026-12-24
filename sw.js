@@ -1,163 +1,142 @@
-// Service worker de Pilier : tout est mis en cache pour marcher hors ligne.
-const CACHE = "pilier-v1.0.0";
-const FILES = [
-  "./prehydrate.js",
-  "./assets/button-BVrDykAX.js",
-  "./assets/chevron-left-DYPWKxBk.js",
-  "./assets/corps-wVZWGLON.js",
-  "./assets/exercise-art-7MX3mxPS.js",
-  "./assets/fact-list-54J-siwe.js",
-  "./assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2",
-  "./assets/figtree-latin-wght-normal-D_ZTVpCC.woff2",
-  "./assets/fr-CI8a4r9h.js",
-  "./assets/fraunces-latin-ext-wght-italic-BfTTTDIL.woff2",
-  "./assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
-  "./assets/fraunces-latin-wght-italic-Py8at3oI.woff2",
-  "./assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
-  "./assets/fraunces-vietnamese-wght-italic-BicUS2cM.woff2",
-  "./assets/fraunces-vietnamese-wght-normal-CnvboYUG.woff2",
-  "./assets/guide-B2c7vZ01.js",
-  "./assets/how-to-BGkmgdkg.js",
-  "./assets/index-B3UE8l72.js",
-  "./assets/journal-DMgQstRs.js",
-  "./assets/matin-Dsfs0N5r.js",
-  "./assets/plus-C5bTtdRw.js",
-  "./assets/rameur-Betid1C4.js",
-  "./assets/routes-m7TmXbAw.js",
-  "./assets/schedule-DRAsA7-b.js",
-  "./assets/seance-5OYHZm1T.js",
-  "./assets/startOfDay-Bv1LLj6H.js",
-  "./assets/store-PybZaVuq.js",
-  "./assets/styles-vHIEK39x.css",
-  "./assets/use-now-H_XHNxz4.js",
-  "./assets/voice-coach-eSDBH0X4.js",
-  "./audio/c-bridge.mp3",
-  "./audio/c-floor.mp3",
-  "./audio/c-goblet.mp3",
-  "./audio/c-lunge.mp3",
-  "./audio/c-plank.mp3",
-  "./audio/c-press.mp3",
-  "./audio/c-rdl.mp3",
-  "./audio/c-row.mp3",
-  "./audio/compris.mp3",
-  "./audio/etirements.mp3",
-  "./audio/hello.mp3",
-  "./audio/hold-done.mp3",
-  "./audio/home-done.mp3",
-  "./audio/home-free.mp3",
-  "./audio/home-go.mp3",
-  "./audio/home-hurt.mp3",
-  "./audio/home-matin.mp3",
-  "./audio/home-open.mp3",
-  "./audio/home-stiff.mp3",
-  "./audio/intro.mp3",
-  "./audio/kg-10.mp3",
-  "./audio/kg-15.mp3",
-  "./audio/kg-20.mp3",
-  "./audio/kg-25.mp3",
-  "./audio/m-bird.mp3",
-  "./audio/m-bridge.mp3",
-  "./audio/m-catcow.mp3",
-  "./audio/m-knight.mp3",
-  "./audio/m-rise.mp3",
-  "./audio/m-shower.mp3",
-  "./audio/m-walk.mp3",
-  "./audio/n-bridge.mp3",
-  "./audio/n-floor.mp3",
-  "./audio/n-goblet.mp3",
-  "./audio/n-lunge.mp3",
-  "./audio/n-plank.mp3",
-  "./audio/n-press.mp3",
-  "./audio/n-rdl.mp3",
-  "./audio/n-row.mp3",
-  "./audio/pas-encore.mp3",
-  "./audio/r-10-15.mp3",
-  "./audio/r-10.mp3",
-  "./audio/r-20.mp3",
-  "./audio/r-8-12.mp3",
-  "./audio/r-8.mp3",
-  "./audio/rest.mp3",
-  "./audio/rien.mp3",
-  "./audio/saute.mp3",
-  "./audio/serie-1.mp3",
-  "./audio/serie-2.mp3",
-  "./audio/serie-3.mp3",
-  "./audio/ten.mp3",
-  "./audio/w-bridge.mp3",
-  "./audio/w-cooldown.mp3",
-  "./audio/w-floor.mp3",
-  "./audio/w-goblet.mp3",
-  "./audio/w-home.mp3",
-  "./audio/w-intro.mp3",
-  "./audio/w-lunge.mp3",
-  "./audio/w-morning.mp3",
-  "./audio/w-plank.mp3",
-  "./audio/w-press.mp3",
-  "./audio/w-rdl.mp3",
-  "./audio/w-row.mp3",
-  "./audio/w-warmup.mp3",
-  "./audio/warmup-mal.mp3",
-  "./audio/warmup-normal.mp3",
-  "./audio/warmup-raide.mp3",
-  "./corps/",
-  "./exercises/bridge-side-down.jpg",
-  "./exercises/bridge-side-up.jpg",
-  "./exercises/chinup-end.jpg",
-  "./exercises/chinup.jpg",
-  "./exercises/floor-end.jpg",
-  "./exercises/floor.jpg",
-  "./exercises/goblet-start.jpg",
-  "./exercises/goblet.jpg",
-  "./exercises/kundalini.jpg",
-  "./exercises/lunge-start.jpg",
-  "./exercises/lunge.jpg",
-  "./exercises/plank-alt.jpg",
-  "./exercises/plank.jpg",
-  "./exercises/press-start.jpg",
-  "./exercises/press.jpg",
-  "./exercises/pushup-start.jpg",
-  "./exercises/pushup.jpg",
-  "./exercises/rdl-start.jpg",
-  "./exercises/rdl.jpg",
-  "./exercises/rise-start.jpg",
-  "./exercises/rise.jpg",
-  "./exercises/row-end.jpg",
-  "./exercises/row.jpg",
-  "./exercises/rower-end.jpg",
-  "./exercises/rower.jpg",
-  "./exercises/stand.jpg",
-  "./favicon.svg",
-  "./guide/",
-  "./icons/icon-180.png",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
-  "./",
-  "./journal/",
-  "./manifest.webmanifest",
-  "./matin/",
-  "./og.jpg",
-  "./rameur/",
-  "./seance/",
-  "./x-banner.jpg"
+// Pilier hors ligne. Une version = un cache ; la nouvelle attend le bouton « Mettre à jour ».
+const CACHE = 'pilier-v2.0.0';
+const AUDIO_CACHE = 'pilier-v2.0.0-audio';
+const SHELL = [
+ "./",
+ "index.html",
+ "manifest.webmanifest",
+ "favicon.svg",
+ "css/base.css",
+ "css/components.css",
+ "css/player.css",
+ "css/silhouette.css",
+ "css/tokens.css",
+ "exercises/bridge-side-down.jpg",
+ "exercises/bridge-side-up.jpg",
+ "exercises/chinup-end.jpg",
+ "exercises/chinup.jpg",
+ "exercises/floor-end.jpg",
+ "exercises/floor.jpg",
+ "exercises/goblet-start.jpg",
+ "exercises/goblet.jpg",
+ "exercises/kundalini.jpg",
+ "exercises/lunge-start.jpg",
+ "exercises/lunge.jpg",
+ "exercises/plank-alt.jpg",
+ "exercises/plank.jpg",
+ "exercises/press-start.jpg",
+ "exercises/press.jpg",
+ "exercises/pushup-start.jpg",
+ "exercises/pushup.jpg",
+ "exercises/rdl-start.jpg",
+ "exercises/rdl.jpg",
+ "exercises/rise-start.jpg",
+ "exercises/rise.jpg",
+ "exercises/row-end.jpg",
+ "exercises/row.jpg",
+ "exercises/rower-end.jpg",
+ "exercises/rower.jpg",
+ "exercises/stand.jpg",
+ "fonts/figtree-latin-ext.woff2",
+ "fonts/figtree-latin.woff2",
+ "fonts/fraunces-italic-latin.woff2",
+ "fonts/fraunces-latin-ext.woff2",
+ "fonts/fraunces-latin.woff2",
+ "icons/icon-180.png",
+ "icons/icon-192.png",
+ "icons/icon-512.png",
+ "icons/icon-maskable-512.png",
+ "js/app.js",
+ "js/core/engine.js",
+ "js/core/router.js",
+ "js/core/state.js",
+ "js/core/timer.js",
+ "js/core/voice.js",
+ "js/data/exercises.js",
+ "js/data/plans.js",
+ "js/data/profiles.js",
+ "js/ui/common.js",
+ "js/ui/dom.js",
+ "js/ui/icons.js",
+ "js/ui/sheet.js",
+ "js/ui/silhouette.js",
+ "js/views/corps.js",
+ "js/views/guide.js",
+ "js/views/home.js",
+ "js/views/player.js",
+ "js/views/progres.js",
+ "js/views/rameur.js",
+ "js/views/settings.js",
+ "matin/",
+ "seance/",
+ "guide/",
+ "corps/",
+ "rameur/",
+ "journal/"
 ];
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+const AUDIO = ["audio/c-bridge.mp3","audio/c-floor.mp3","audio/c-goblet.mp3","audio/c-lunge.mp3","audio/c-plank.mp3","audio/c-press.mp3","audio/c-rdl.mp3","audio/c-row.mp3","audio/compris.mp3","audio/etirements.mp3","audio/hello.mp3","audio/hold-done.mp3","audio/home-done.mp3","audio/home-free.mp3","audio/home-go.mp3","audio/home-hurt.mp3","audio/home-matin.mp3","audio/home-open.mp3","audio/home-stiff.mp3","audio/intro.mp3","audio/kg-10.mp3","audio/kg-15.mp3","audio/kg-20.mp3","audio/kg-25.mp3","audio/m-bird.mp3","audio/m-bridge.mp3","audio/m-catcow.mp3","audio/m-knight.mp3","audio/m-rise.mp3","audio/m-shower.mp3","audio/m-walk.mp3","audio/n-bridge.mp3","audio/n-floor.mp3","audio/n-goblet.mp3","audio/n-lunge.mp3","audio/n-plank.mp3","audio/n-press.mp3","audio/n-rdl.mp3","audio/n-row.mp3","audio/pas-encore.mp3","audio/r-10-15.mp3","audio/r-10.mp3","audio/r-20.mp3","audio/r-8-12.mp3","audio/r-8.mp3","audio/rest.mp3","audio/rien.mp3","audio/saute.mp3","audio/serie-1.mp3","audio/serie-2.mp3","audio/serie-3.mp3","audio/ten.mp3","audio/w-bridge.mp3","audio/w-cooldown.mp3","audio/w-floor.mp3","audio/w-goblet.mp3","audio/w-home.mp3","audio/w-intro.mp3","audio/w-lunge.mp3","audio/w-morning.mp3","audio/w-plank.mp3","audio/w-press.mp3","audio/w-rdl.mp3","audio/w-row.mp3","audio/w-warmup.mp3","audio/warmup-mal.mp3","audio/warmup-normal.mp3","audio/warmup-raide.mp3"];
+// Anciens caches de cette app (v1) : « pilier-v1.0.0 », « pilier-v1 » à « pilier-v5 ». Jamais « pilier-v100 » (archive).
+const isV1 = (k) => /^pilier-v([1-5]$|1\.)/.test(k);
+const isMine = (k) => isV1(k) || /^pilier-v2\./.test(k);
+
+self.addEventListener('install', (e) => {
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
+    // Depuis la v1, on remplace tout de suite : l’ancienne app ne sait pas demander la mise à jour.
+    if ((await caches.keys()).some(isV1)) await self.skipWaiting();
+  })());
 });
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => isMine(k) && k !== CACHE && k !== AUDIO_CACHE).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  if (req.mode === "navigate") {
-    // Pages : réseau d'abord, cache si hors ligne.
-    e.respondWith(fetch(req).then((r) => { const c = r.clone(); caches.open(CACHE).then((x) => x.put(req, c)); return r; })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("./"))));
-    return;
+self.addEventListener('message', (e) => {
+  if (e.data === 'activate') self.skipWaiting();
+  if (e.data === 'warm-audio') e.waitUntil(warm());
+});
+async function warm() {
+  const cache = await caches.open(AUDIO_CACHE);
+  for (const u of AUDIO) {
+    if (await cache.match(u)) continue;
+    try { await cache.add(u); } catch { return; }
   }
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((r) => r || fetch(req).then((res) => {
-    if (res.ok) { const c = res.clone(); caches.open(CACHE).then((x) => x.put(req, c)); }
-    return res;
-  })));
+}
+// Les lecteurs audio demandent des morceaux (Range) : on découpe le fichier gardé en entier.
+async function ranged(request, response) {
+  const range = /bytes=(\d+)-(\d*)/.exec(request.headers.get('range') || '');
+  if (!range) return response;
+  const data = await response.arrayBuffer();
+  const start = Number(range[1]);
+  const end = range[2] ? Math.min(Number(range[2]), data.byteLength - 1) : data.byteLength - 1;
+  return new Response(data.slice(start, end + 1), { status: 206, headers: { 'Content-Type': response.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${start}-${end}/${data.byteLength}`, 'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
+}
+self.addEventListener('fetch', (e) => {
+  const { request } = e;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(new URL('./', location).pathname)) return;
+  e.respondWith((async () => {
+    if (url.pathname.includes('/audio/')) {
+      const cache = await caches.open(AUDIO_CACHE);
+      let hit = await cache.match(url.pathname);
+      if (!hit) {
+        const full = await fetch(url.pathname);
+        if (full.status !== 200) return full;
+        await cache.put(url.pathname, full.clone());
+        hit = full;
+      }
+      return ranged(request, hit);
+    }
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(request, { ignoreSearch: true });
+    if (hit) return hit;
+    try { return await fetch(request); }
+    catch (error) {
+      if (request.mode === 'navigate') { const home = await cache.match('./'); if (home) return home; }
+      throw error;
+    }
+  })());
 });

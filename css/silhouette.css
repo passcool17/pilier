@@ -1,0 +1,22 @@
+.silhouette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); background: var(--bg); border-radius: var(--r-sm); padding: var(--s2); }
+.silhouette figure { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.silhouette figcaption { font-size: 13px; font-weight: 700; color: var(--muted); }
+.figure { width: 100%; height: 270px; }
+.large .figure { height: 340px; }
+.figure .wood, .figure .joint { fill: var(--wood); stroke: var(--wood-line); stroke-width: 1; }
+.figure .hair { fill: var(--wood-line); }
+.figure .joint { pointer-events: none; }
+.zone { cursor: pointer; outline: none; }
+.zone .seg { stroke: var(--wood); fill: none; stroke-linecap: round; }
+.zone .fill { fill: var(--wood); stroke: var(--wood-line); stroke-width: 1; stroke-linejoin: round; }
+.zone.worked .seg { stroke: var(--brand-ink); }
+.zone.worked .fill { fill: var(--brand-ink); stroke: var(--brand-ink); }
+.zone:hover, .zone:focus-visible { filter: brightness(.85); }
+.zone:focus-visible .seg, .zone:focus-visible .fill { outline: 2px solid var(--clay); outline-offset: 1px; }
+.figure .shield { fill: none; stroke: none; pointer-events: none; }
+.protect .figure .shield { stroke: var(--clay); stroke-width: 3; stroke-dasharray: 6 4; stroke-linejoin: round; }
+.legend { text-align: center; }
+.zone-chips { justify-content: center; }
+.zone-chips .chip { font-size: 14.5px; }
+.zone-chips .chip.on { border: 2px solid var(--brand-ink); background: var(--sage-soft); }
+.zone .hit { fill: transparent; stroke: none; pointer-events: all; }

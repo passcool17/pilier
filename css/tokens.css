@@ -1,0 +1,37 @@
+/* Papier chaud et sauge. Toutes les couleurs, polices et espacements viennent d’ici. */
+@font-face { font-family: Figtree; src: url(../fonts/figtree-latin.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: Figtree; src: url(../fonts/figtree-latin-ext.woff2) format('woff2'); font-weight: 300 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+@font-face { font-family: Fraunces; src: url(../fonts/fraunces-latin.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Fraunces; font-style: italic; src: url(../fonts/fraunces-italic-latin.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Fraunces; src: url(../fonts/fraunces-latin-ext.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
+:root {
+  color-scheme: light;
+  --bg: #f1ece3; --surface: #fbf7ef; --surface-2: #e8e0d1; --plate: #eee4cd; --plate-filter: none;
+  --ink: #202a25; --muted: #4f5b54; --line: #d5cbb8; --line-strong: #857d6c;
+  --sage: #2f4a40; --on-sage: #f7f2e8; --sage-soft: #dae3da; --brand-ink: #2f4a40;
+  --clay: #8d4225; --clay-soft: #f2ded0; --wood: #d8c9a8; --wood-line: #8a7a5c;
+  --shadow: 0 1px 2px rgb(47 42 30 / .07), 0 6px 18px rgb(47 42 30 / .07);
+  --scrim: rgb(24 32 28 / .5);
+  --font: Figtree, system-ui, sans-serif; --display: Fraunces, Georgia, serif;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --r: 20px; --r-sm: 12px; --tap: 48px;
+  --ease: cubic-bezier(.2, .7, .2, 1); --spring: cubic-bezier(.3, 1.35, .5, 1);
+}
+:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-theme='dark'] {
+  --bg: #1b2420; --surface: #26312c; --surface-2: #33403a; --plate: #dbd2bc; --plate-filter: brightness(.92);
+  --ink: #efeadd; --muted: #bcc6bd; --line: #44524b; --line-strong: #8a998f;
+  --sage: #a9cdb8; --on-sage: #16211c; --sage-soft: #314a3e; --brand-ink: #b9d8c6;
+  --clay: #f0ab8b; --clay-soft: #4a3127; --wood: #6c6450; --wood-line: #b7a985;
+  --shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'], :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #1b2420; --surface: #26312c; --surface-2: #33403a; --plate: #dbd2bc; --plate-filter: brightness(.92);
+    --ink: #efeadd; --muted: #bcc6bd; --line: #44524b; --line-strong: #8a998f;
+    --sage: #a9cdb8; --on-sage: #16211c; --sage-soft: #314a3e; --brand-ink: #b9d8c6;
+    --clay: #f0ab8b; --clay-soft: #4a3127; --wood: #6c6450; --wood-line: #b7a985;
+    --shadow: none;
+  }
+}

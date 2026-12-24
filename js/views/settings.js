@@ -1,0 +1,73 @@
+import { h, buzz } from '../ui/dom.js';
+import { icon } from '../ui/icons.js';
+import { openSheet } from '../ui/sheet.js';
+import { profileToggle, toast } from '../ui/common.js';
+import * as S from '../core/state.js';
+import { LIFTS } from '../data/exercises.js';
+import { play, stop } from '../core/voice.js';
+
+export function applyTheme() {
+  const t = S.get().settings.theme;
+  document.documentElement.dataset.theme = t;
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1c2621' : '#2f4a40');
+}
+export function exportFile() {
+  const a = h('a', { href: URL.createObjectURL(new Blob([S.exportJSON(S.get())], { type: 'application/json' })), download: `pilier-sauvegarde-${new Date().toISOString().slice(0, 10)}.json` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+export function backupControls(done) {
+  const input = h('input', { type: 'file', accept: 'application/json,.json', class: 'visually-hidden', id: 'import-file' });
+  const error = h('p', { class: 'error', role: 'alert' });
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    error.textContent = '';
+    try {
+      const next = S.importJSON(await file.text());
+      const before = structuredClone(S.get());
+      S.replace(next); applyTheme(); done?.();
+      toast('Sauvegarde importée.', { label: 'Annuler', run: () => { S.replace(before); applyTheme(); done?.(); } });
+    } catch (e) {
+      error.textContent = e instanceof SyntaxError ? 'Ce fichier est illisible. Choisis un fichier « pilier-sauvegarde ».' : e.message;
+    }
+    input.value = '';
+  });
+  return h('div', {}, h('div', { class: 'row wrap' },
+    h('button', { type: 'button', class: 'btn', html: icon('download') + '<span>Exporter</span>', onclick: exportFile }),
+    h('button', { type: 'button', class: 'btn', html: icon('upload') + '<span>Importer</span>', onclick: () => input.click() }), input), error);
+}
+
+export function settingsSheet(onClose) {
+  let sheet;
+  const draw = () => {
+    const s = S.get(), me = S.person();
+    const choice = (label, options, value, pick) => h('fieldset', {}, h('legend', {}, label), h('div', { class: 'segmented' },
+      options.map(([v, text]) => h('button', { type: 'button', 'aria-pressed': String(v === value), onclick: () => { buzz(); S.update((st, p) => pick(v, st, p)); applyTheme(); draw(); } }, text))));
+    const onOff = [[true, 'Oui'], [false, 'Non']];
+    sheet.body.replaceChildren(
+      profileToggle(draw),
+      choice('Jours d’haltères', [[1, 'Lun, mer, ven'], [2, 'Mar, jeu, sam']], me.startWeekday, (v, st, p) => { p.startWeekday = v; }),
+      choice('Repos entre les tours', [[60, '60 s'], [75, '75 s'], [90, '90 s']], s.settings.restSec, (v, st) => { st.settings.restSec = v; }),
+      choice('Couleurs', [['light', 'Clair'], ['dark', 'Sombre'], ['auto', 'Auto']], s.settings.theme, (v, st) => { st.settings.theme = v; }),
+      choice('Bips du minuteur', onOff, s.settings.sound, (v, st) => { st.settings.sound = v; }),
+      choice('Coach vocal', onOff, s.settings.voice, (v, st) => { st.settings.voice = v; if (v) play(['hello'], 'Coach vocal activé.'); else stop(); }),
+      h('fieldset', {}, h('legend', {}, 'Haltères de départ (lb)'), Object.values(LIFTS).filter((l) => l.kind !== 'hold').map((l) => {
+        const input = h('input', { type: 'number', inputmode: 'numeric', min: '5', max: '100', step: '5', value: String(me.weights[l.id] ?? 10), id: 'w-' + l.id });
+        input.addEventListener('change', () => {
+          const v = Number(input.value);
+          if (v >= 5 && v <= 100) S.update((st, p) => { p.weights[l.id] = v; });
+          else input.value = String(me.weights[l.id]);
+        });
+        return h('label', { class: 'field-row', for: 'w-' + l.id }, h('span', {}, l.name), input);
+      })),
+      h('fieldset', {}, h('legend', {}, 'Sauvegarde'), backupControls(draw)),
+      h('button', { type: 'button', class: 'btn danger', onclick: () => {
+        if (!confirm('Effacer toutes les données de la nouvelle version (les deux profils) ? L’ancienne sauvegarde v1 reste dans le téléphone.')) return;
+        S.replace(S.blankState()); applyTheme(); draw();
+      } }, 'Tout effacer'));
+  };
+  sheet = openSheet('Réglages', [], { onClose });
+  draw();
+}

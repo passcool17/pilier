@@ -1,2 +1,5 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Pilier</title>
-<script>location.replace("/pilier/");</script></head><body><a href="/pilier/">Pilier</a></body></html>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Pilier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>var m=location.pathname.match(/(matin|seance|guide|corps|rameur|journal|progres)\/?/);location.replace('/pilier/'+(m?'#/'+(m[1]==='journal'?'progres':m[1]):''))</script></head>
+<body><p><a href="/pilier/">Ouvrir Pilier</a></p></body></html>
