@@ -64,9 +64,6 @@
   .efforts .btn, .player-foot .btn.xl { min-height: 48px; }
   .player-foot .timer .ring.big { width: 52px; height: 52px; }
   .player-foot .feedback p { display: none; }
-  .set .weights { order: 2; }
-  .set .stepper { order: 3; }
-  .set .player-text > .row { order: 4; }
   .player-text h1 { font-size: 22px; }
   .player-top { padding-top: 4px; padding-bottom: 4px; }
   .player-text { gap: var(--s2); }

@@ -150,3 +150,15 @@ test('Cache hors ligne : tout ce qui est listé existe', () => {
   assert.equal(list('AUDIO').length, 68);
   assert.equal(list('SHELL').filter((f) => f.startsWith('exercises/')).length, 26);
 });
+
+test('Annuler après un saut : retour à la carte du mouvement sauté', () => {
+  const steps = E.sessionSteps('ok');
+  const at = steps.findIndex((s) => s.type === 'set');
+  const exId = steps[at].exId;
+  const active = { index: at + 2, skipped: [exId, 'row'], restUntil: 123, restTotal: 30 };
+  E.undoSkip(active, exId, at);
+  assert.equal(active.index, at);
+  assert.equal(steps[active.index].exId, exId);
+  assert.deepEqual(active.skipped, ['row']);
+  assert.equal(active.restUntil, null);
+});

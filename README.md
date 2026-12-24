@@ -1,4 +1,4 @@
-# Pilier — v2.0.0
+# Pilier — v2.0.1
 
 Séances d'haltères pour deux gabarits (Homme 5'10" · 160 lb, Fille 5'3" · 100 lb), dos protégé. PWA installable, hors ligne.
 
@@ -8,7 +8,7 @@ Séances d'haltères pour deux gabarits (Homme 5'10" · 160 lb, Fille 5'3" · 10
 
 ## État
 
-Refonte complète (style Hybride), publiée le 24 déc. 2026. En attente du test de Testeur QA.
+Refonte complète (style Hybride), publiée le 24 déc. 2026. La v2.0.0 a passé la QA avec réserves (1 P2, 3 P3) ; la v2.0.1 les corrige (re-test à venir) : compteur et poids visibles en paysage, adresse /pilier/progres/ (aussi hors ligne), nom du champ d’import, « Annuler » revient au mouvement sauté.
 Règle n° 1 : des explications simples (« quoi faire », « règle dos », « pourquoi »), sans jargon.
 
 ## Fonctions
@@ -30,6 +30,7 @@ HTML/CSS/JS sans construction : `js/data` (contenu), `js/core` (logique), `js/ui
 ```
 npm test                              # logique
 cd /workspace/apps && python3 -m http.server 8766
+node tests/v201.mjs                   # paysage, /progres/, champ d’import, saut puis Annuler
 node tests/e2e.mjs                    # Playwright 412x915, 915x412, 1280x800, contraste, cibles, hors ligne
 ```
 
@@ -39,4 +40,4 @@ Vrai S20 FE, installation sur l'écran d'accueil, son réel, commandes au micro.
 
 ## Prochaines étapes
 
-Retour de Testeur QA, puis essai de Pascal sur son téléphone.
+Re-test par Testeur QA, puis essai de Pascal sur son téléphone.

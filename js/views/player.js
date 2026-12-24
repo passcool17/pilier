@@ -287,9 +287,16 @@ export function session(root) {
       moveTo(a.index + 1, E.restAfter(list, a.index, a.feel, S.get().settings.restSec));
     }
     const skipMove = () => {
+      // Copies : « a » est la séance vivante, son index avance avec le saut.
+      const at = a.index, started = a.startedAt;
       S.update((s, pp) => { pp.active.skipped.push(step.exId); });
-      toast(`${l.short} sauté.`, { label: 'Annuler', run: () => { S.update((s, pp) => { if (pp.active) pp.active.skipped = pp.active.skipped.filter((x) => x !== step.exId); }); if (active()) moveTo(a.index); } });
-      moveTo(a.index + 1);
+      toast(`${l.short} sauté.`, { label: 'Annuler', run: () => {
+        if (active()?.startedAt !== started) return;
+        S.update((s, pp) => { E.undoSkip(pp.active, step.exId, at); });
+        selected = {};
+        draw();
+      } });
+      moveTo(at + 1);
     };
 
     const stepper = h('div', { class: 'stepper' });

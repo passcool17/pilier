@@ -18,7 +18,7 @@ export function exportFile() {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 export function backupControls(done) {
-  const input = h('input', { type: 'file', accept: 'application/json,.json', class: 'visually-hidden', id: 'import-file' });
+  const input = h('input', { type: 'file', accept: 'application/json,.json', class: 'visually-hidden', id: 'import-file', tabindex: '-1', 'aria-label': 'Fichier de sauvegarde Pilier à importer' });
   const error = h('p', { class: 'error', role: 'alert' });
   input.addEventListener('change', async () => {
     const file = input.files?.[0];

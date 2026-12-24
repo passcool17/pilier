@@ -69,6 +69,14 @@ export function sessionSteps(feel) {
   steps.push({ type: 'after', key: 'after' }, { type: 'summary', key: 'summary' });
   return steps;
 }
+/** « Annuler » après un saut : le mouvement revient dans la séance et sa carte redevient la carte affichée. */
+export function undoSkip(active, exId, index) {
+  active.skipped = active.skipped.filter((x) => x !== exId);
+  active.index = index;
+  active.restUntil = null;
+  active.restTotal = 0;
+  return active;
+}
 /** Repos après la série steps[i] (secondes). Aucun entre les deux côtés d'un même mouvement. */
 export function restAfter(steps, i, feel, restSec = 60) {
   const a = steps[i], b = steps.slice(i + 1).find((s) => s.type === 'set');

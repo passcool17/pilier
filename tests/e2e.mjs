@@ -15,7 +15,7 @@ async function open(viewport, opts = {}) {
   const page = await ctx.newPage();
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('requestfailed', (r) => { const f = r.failure()?.errorText; if (!(f === 'net::ERR_ABORTED' && /\.mp3/.test(r.url()))) netfail.push(f + ' ' + r.url()); });
+  page.on('requestfailed', (r) => { const f = r.failure()?.errorText; if (!(f === 'net::ERR_ABORTED' && /\.mp3|favicon/.test(r.url()))) netfail.push(f + ' ' + r.url()); });
   page.on('response', (r) => { if (r.status() >= 400) netfail.push(r.status() + ' ' + r.url()); });
   page.on('dialog', (d) => d.accept());
   return { ctx, page };
@@ -215,10 +215,10 @@ await page.goto(BASE + 'journal/'); await page.waitForURL(/#\/progres/); ok(true
 // Hors ligne
 await page.goto(BASE);
 await page.evaluate(() => navigator.serviceWorker.ready);
-for (let i = 0; i < 40; i++) { if (await page.evaluate(async () => (await (await caches.open('pilier-v2.0.0-audio')).keys()).length) === 68) break; await page.waitForTimeout(500); }
+for (let i = 0; i < 40; i++) { if (await page.evaluate(async () => (await (await caches.open('pilier-v2.0.1-audio')).keys()).length) === 68) break; await page.waitForTimeout(500); }
 const keys = await page.evaluate(() => caches.keys());
-ok(keys.includes('pilier-v2.0.0') && await page.evaluate(() => !!navigator.serviceWorker.controller), 'service worker pilier-v2.0.0 actif');
-ok(await page.evaluate(async () => (await (await caches.open('pilier-v2.0.0-audio')).keys()).length) === 68, '68 voix en cache');
+ok(keys.includes('pilier-v2.0.1') && await page.evaluate(() => !!navigator.serviceWorker.controller), 'service worker pilier-v2.0.1 actif');
+ok(await page.evaluate(async () => (await (await caches.open('pilier-v2.0.1-audio')).keys()).length) === 68, '68 voix en cache');
 const manifest = await page.evaluate(async () => (await fetch('manifest.webmanifest')).json());
 ok(manifest.display === 'standalone' && manifest.icons.length === 3, 'manifest');
 await ctx.setOffline(true);

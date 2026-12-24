@@ -1,6 +1,6 @@
 // Pilier hors ligne. Une version = un cache ; la nouvelle attend le bouton « Mettre à jour ».
-const CACHE = 'pilier-v2.0.0';
-const AUDIO_CACHE = 'pilier-v2.0.0-audio';
+const CACHE = 'pilier-v2.0.1';
+const AUDIO_CACHE = 'pilier-v2.0.1-audio';
 const SHELL = [
  "./",
  "index.html",
@@ -72,7 +72,8 @@ const SHELL = [
  "guide/",
  "corps/",
  "rameur/",
- "journal/"
+ "journal/",
+ "progres/"
 ];
 const AUDIO = ["audio/c-bridge.mp3","audio/c-floor.mp3","audio/c-goblet.mp3","audio/c-lunge.mp3","audio/c-plank.mp3","audio/c-press.mp3","audio/c-rdl.mp3","audio/c-row.mp3","audio/compris.mp3","audio/etirements.mp3","audio/hello.mp3","audio/hold-done.mp3","audio/home-done.mp3","audio/home-free.mp3","audio/home-go.mp3","audio/home-hurt.mp3","audio/home-matin.mp3","audio/home-open.mp3","audio/home-stiff.mp3","audio/intro.mp3","audio/kg-10.mp3","audio/kg-15.mp3","audio/kg-20.mp3","audio/kg-25.mp3","audio/m-bird.mp3","audio/m-bridge.mp3","audio/m-catcow.mp3","audio/m-knight.mp3","audio/m-rise.mp3","audio/m-shower.mp3","audio/m-walk.mp3","audio/n-bridge.mp3","audio/n-floor.mp3","audio/n-goblet.mp3","audio/n-lunge.mp3","audio/n-plank.mp3","audio/n-press.mp3","audio/n-rdl.mp3","audio/n-row.mp3","audio/pas-encore.mp3","audio/r-10-15.mp3","audio/r-10.mp3","audio/r-20.mp3","audio/r-8-12.mp3","audio/r-8.mp3","audio/rest.mp3","audio/rien.mp3","audio/saute.mp3","audio/serie-1.mp3","audio/serie-2.mp3","audio/serie-3.mp3","audio/ten.mp3","audio/w-bridge.mp3","audio/w-cooldown.mp3","audio/w-floor.mp3","audio/w-goblet.mp3","audio/w-home.mp3","audio/w-intro.mp3","audio/w-lunge.mp3","audio/w-morning.mp3","audio/w-plank.mp3","audio/w-press.mp3","audio/w-rdl.mp3","audio/w-row.mp3","audio/w-warmup.mp3","audio/warmup-mal.mp3","audio/warmup-normal.mp3","audio/warmup-raide.mp3"];
 // Anciens caches de cette app (v1) : « pilier-v1.0.0 », « pilier-v1 » à « pilier-v5 ». Jamais « pilier-v100 » (archive).
@@ -135,6 +136,8 @@ self.addEventListener('fetch', (e) => {
     if (hit) return hit;
     try { return await fetch(request); }
     catch (error) {
+      // Adresse sans « / » final (ex. /pilier/progres) : comme en ligne, on ajoute la barre oblique.
+      if (request.mode === 'navigate' && await cache.match(url.pathname + '/')) return Response.redirect(url.pathname + '/');
       if (request.mode === 'navigate') { const home = await cache.match('./'); if (home) return home; }
       throw error;
     }
