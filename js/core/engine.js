@@ -132,7 +132,20 @@ export function suggest(exId, sets, history = []) {
   return { kind: 'up', exId, weight: up, text: `${ex.short} : c’est facile, essaie ${up} lb la prochaine fois.` };
 }
 
-export const sessionVolume = (s) => (s.entries || []).reduce((t, e) => t + e.sets.reduce((a, x) => a + (x.done && x.weight && x.reps ? x.weight * x.reps : 0), 0), 0);
+/** Haltères tenus pendant une série de ce mouvement (mouvement inconnu : 1). */
+export const dumbbellsFor = (exId) => LIFTS[exId]?.dumbbells ?? 1;
+export const setVolume = (exId, x) => (x.weight && x.reps ? x.weight * x.reps * dumbbellsFor(exId) : 0);
+const entryVolume = (e) => e.sets.reduce((a, x) => a + (x.done ? setVolume(e.exerciseId, x) : 0), 0);
+export const sessionVolume = (s) => (s.entries || []).reduce((t, e) => t + entryVolume(e), 0);
+/** Ce que veut dire le total d’un mouvement, en mots simples. */
+export function loadLabel(exId) {
+  const l = LIFTS[exId];
+  if (!l || l.dumbbells === 0) return l ? 'poids du corps' : '1 haltère';
+  if (l.dumbbells === 2) return l.perSide ? '× 2 haltères, chaque jambe' : '× 2 haltères';
+  return l.perSide ? '1 haltère, chaque bras compté' : '1 haltère';
+}
+/** Le détail du total d’une séance, mouvement par mouvement. */
+export const sessionBreakdown = (s) => (s.entries || []).map((e) => ({ id: e.exerciseId, name: LIFTS[e.exerciseId]?.name ?? e.exerciseId, label: loadLabel(e.exerciseId), volume: entryVolume(e) })).filter((x) => x.volume > 0);
 export const sessionSets = (s) => (s.entries || []).reduce((t, e) => t + e.sets.filter((x) => x.done).length, 0);
 
 // ——— Exercices bonus ———
@@ -156,6 +169,16 @@ export function rememberBonus(person, { preset, name, sets, reps, weight, mode }
   memory[key] = { sets, reps, weight, mode, ...(preset ? {} : { name: name.trim() }) };
 }
 export const lastBonus = (person, key) => (person.bonusLast && Object.hasOwn(person.bonusLast, key) ? person.bonusLast[key] : null);
+
+export const HISTORY_KEYS = ['sessions', 'extras', 'bonus', 'backLog', 'protein', 'active', 'morning'];
+export const hasHistory = (person) => !!(person.sessions?.length || person.extras?.length || person.bonus?.length || person.active || person.morning || Object.keys(person.backLog || {}).length || Object.keys(person.protein || {}).length);
+/** Vide tout ce qui a été noté. Rend une copie de ce qui a été effacé, pour « Annuler ». */
+export function clearHistory(person) {
+  const gone = {};
+  for (const k of HISTORY_KEYS) gone[k] = person[k];
+  Object.assign(person, { sessions: [], extras: [], bonus: [], backLog: {}, protein: {}, active: null, morning: null });
+  return gone;
+}
 
 /** Jours où quelque chose a été fait (matin, séance, rameur, bonus…). */
 export function activeDays(person) {

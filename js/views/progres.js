@@ -1,6 +1,6 @@
 import { h, buzz, fmtDay } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
-import { header, profileToggle } from '../ui/common.js';
+import { header, profileToggle, volumeDetail } from '../ui/common.js';
 import { backupControls } from './settings.js';
 import { bonusSheet, bonusRow, dayName } from './bonus.js';
 import * as S from '../core/state.js';
@@ -73,7 +73,7 @@ export default function progres(root) {
     const morning = me.extras.filter((x) => x.kind === 'morning').slice(0, 10);
     const daySessions = me.sessions.filter((s) => E.dayKey(s.startedAt) === picked);
     const dayItems = [
-      ...daySessions.map((s) => ({ title: 'Séance haltères', sub: `${E.sessionSets(s)} séries, ${E.sessionVolume(s).toLocaleString('fr-CA')} lb` })),
+      ...daySessions.map((s) => ({ title: 'Séance haltères', sub: `${E.sessionSets(s)} séries, ${E.sessionVolume(s).toLocaleString('fr-CA')} lb`, detail: volumeDetail(s) })),
       ...me.extras.filter((x) => E.dayKey(x.startedAt) === picked).map((x) => ({ title: KIND[x.kind] ?? x.kind, sub: x.kind !== 'rower' && x.count ? `${x.count} répétitions` : `${Math.max(1, Math.round(x.durationSec / 60))} min` })),
     ];
     const dayEntries = E.dayBonus(me, picked);
@@ -82,7 +82,7 @@ export default function progres(root) {
     const dayCard = h('section', { class: 'card day-card', 'data-testid': 'day-card' },
       h('h2', {}, label[0].toLocaleUpperCase('fr-CA') + label.slice(1)),
       dayTotal ? h('p', { class: 'small' }, 'Soulevé ce jour-là : ', h('strong', {}, `${dayTotal.toLocaleString('fr-CA')} lb`)) : null,
-      dayItems.length ? h('ul', { class: 'journal' }, dayItems.map((j) => h('li', {}, h('strong', {}, j.title), h('span', { class: 'small' }, j.sub)))) : null,
+      dayItems.length ? h('ul', { class: 'journal' }, dayItems.map((j) => h('li', {}, h('strong', {}, j.title), h('span', { class: 'small' }, j.sub), j.detail))) : null,
       dayEntries.length ? h('ul', { class: 'bonus-list' }, dayEntries.map((b) => bonusRow(b, rowOptions))) : null,
       !dayItems.length && !dayEntries.length ? h('p', { class: 'empty' }, 'Rien de noté ce jour-là.') : null,
       h('button', { type: 'button', class: 'btn', 'data-testid': 'add-bonus-day', html: icon('plus') + '<span>Ajouter un bonus ce jour-là</span>', onclick: () => openBonus({ day: picked }, '[data-testid="add-bonus-day"]') }));
@@ -117,8 +117,8 @@ export default function progres(root) {
         history.length ? [lineChart(history), h('p', { class: 'small muted' }, `Dernier : ${history.at(-1).weight} lb, ${history.at(-1).reps} répétitions au total.`)] : h('p', { class: 'empty' }, 'Pas encore de série pour ce mouvement. Fais une séance et la courbe apparaît ici.')),
       h('section', { class: 'card' }, h('h2', {}, 'Total soulevé par semaine'),
         volumes.some(Boolean) ? h('ol', { class: 'bars' }, weeks.map((w, i) => h('li', {}, h('span', { class: 'v' }, volumes[i] ? volumes[i].toLocaleString('fr-CA') : ''), h('span', { class: 'b', style: `height:${Math.max(2, (volumes[i] / top) * 90)}px` }), h('span', { class: 'd' }, fmtDay(w)))))
-          : h('p', { class: 'empty' }, 'Le total (séries × répétitions × poids) s’affichera après ta première séance.'),
-        h('p', { class: 'small muted' }, 'En livres : séries × répétitions × poids. Pour les bonus à 2 haltères, les deux comptent.')),
+          : h('p', { class: 'empty' }, 'Le total soulevé s’affichera après ta première séance.'),
+        h('p', { class: 'small muted' }, 'En livres : répétitions × poids d’un haltère, × 2 quand tu en tiens deux. Un bras à la fois : les deux côtés s’additionnent.')),
       h('section', { class: 'card' }, h('h2', {}, 'Matins'), morning.length
         ? h('ul', { class: 'bullets' }, morning.map((x) => h('li', {}, date(x.startedAt))))
         : h('p', { class: 'empty' }, 'Aucun matin noté. La routine de 6 minutes s’inscrit ici.', h('br'), h('a', { class: 'btn', href: '#/matin' }, 'Faire le matin'))),

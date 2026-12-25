@@ -2,7 +2,7 @@
 import { h, buzz } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { openSheet } from '../ui/sheet.js';
-import { pose, details, feelPicker, moveRow, profileToggle, todayFeel, toast, rules } from '../ui/common.js';
+import { pose, details, feelPicker, moveRow, profileToggle, todayFeel, toast, rules, volumeDetail } from '../ui/common.js';
 import * as S from '../core/state.js';
 import * as E from '../core/engine.js';
 import { countdown, clock, beep, unlockAudio, keepAwake } from '../core/timer.js';
@@ -228,7 +228,7 @@ export function session(root) {
         feelPicker(feel, () => draw()),
         h('p', { class: 'line ' + feel }, FEELS[feel].line),
         h('ol', { class: 'duo-list' }, list.map((duo, d) => h('li', {}, h('p', { class: 'small muted' }, duo.length > 1 ? `Duo ${d + 1}` : 'Pour finir'),
-          h('ul', { class: 'list' }, duo.map((id) => { const l = E.liftFor(id, feel); return moveRow(l, `${l.rounds} × ${l.kind === 'hold' ? `${S.person().holdSec} s` : `${l.repsMin === l.repsMax ? l.repsMin : `${l.repsMin} à ${l.repsMax}`}${l.perSide ? ' par côté' : ''} · ${E.weightFor(id, feel, S.person().weights)} lb`}`); }))))),
+          h('ul', { class: 'list' }, duo.map((id) => { const l = E.liftFor(id, feel); return moveRow(l, `${l.rounds} × ${l.kind === 'hold' ? `${S.person().holdSec} s` : `${l.repsMin === l.repsMax ? l.repsMin : `${l.repsMin} à ${l.repsMax}`}${l.perSide ? ' par côté' : ''} · ${E.weightFor(id, feel, S.person().weights)} lb · ${E.loadLabel(id)}`}`); }))))),
       ],
       foot: h('button', { type: 'button', class: 'btn primary xl', onclick: () => start(feel) }, 'Commencer l’échauffement'),
     });
@@ -300,22 +300,29 @@ export function session(root) {
       moveTo(at + 1);
     };
 
+    // Le total de la série, avec le nombre d’haltères, suit le poids et les répétitions choisis.
+    const load = h('p', { class: 'small load-line', 'data-testid': 'load-line' });
+    const drawLoad = () => {
+      const two = l.dumbbells === 2;
+      load.replaceChildren(h('strong', {}, two ? '× 2 haltères' : l.perSide ? '1 haltère, un bras à la fois' : '1 haltère'),
+        ` Cette série : ${selected.reps} × ${selected.weight} lb${two ? ' × 2' : ''} = ${E.setVolume(step.exId, selected).toLocaleString('fr-CA')} lb${l.perSide ? (two ? ', pour cette jambe' : ', pour ce bras') : ''}.`);
+    };
     const stepper = h('div', { class: 'stepper' });
     const drawStepper = () => stepper.replaceChildren(
-      h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Une répétition de moins', html: icon('minus'), onclick: () => { selected.reps = Math.max(0, selected.reps - 1); buzz(); drawStepper(); } }),
+      h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Une répétition de moins', html: icon('minus'), onclick: () => { selected.reps = Math.max(0, selected.reps - 1); buzz(); drawStepper(); drawLoad(); } }),
       h('output', { 'aria-live': 'polite' }, h('b', {}, String(selected.reps)), h('small', {}, `répétitions · vise ${l.repsMin === l.repsMax ? l.repsMin : `${l.repsMin} à ${l.repsMax}`}`)),
-      h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Une répétition de plus', html: icon('plus'), onclick: () => { selected.reps = Math.min(99, selected.reps + 1); buzz(); drawStepper(); } }));
-    const weights = h('div', { class: 'weights', role: 'group', 'aria-label': 'Poids de l’haltère en livres' });
+      h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Une répétition de plus', html: icon('plus'), onclick: () => { selected.reps = Math.min(99, selected.reps + 1); buzz(); drawStepper(); drawLoad(); } }));
+    const weights = h('div', { class: 'weights', role: 'group', 'aria-label': l.dumbbells === 2 ? 'Poids d’un haltère en livres' : 'Poids de l’haltère en livres' });
     const drawWeights = () => {
       const custom = !WEIGHTS.includes(selected.weight);
       weights.replaceChildren(
-        ...WEIGHTS.map((w) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(w === selected.weight), onclick: () => { selected.weight = w; buzz(); drawWeights(); } }, `${w} lb`)),
+        ...WEIGHTS.map((w) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(w === selected.weight), onclick: () => { selected.weight = w; buzz(); drawWeights(); drawLoad(); } }, `${w} lb`)),
         h('button', { type: 'button', class: 'chip', 'aria-pressed': String(custom), onclick: () => {
           const v = Number(prompt('Poids de l’haltère en lb (5 à 100)', String(selected.weight)));
-          if (v >= 5 && v <= 100) { selected.weight = v; drawWeights(); }
+          if (v >= 5 && v <= 100) { selected.weight = v; drawWeights(); drawLoad(); }
         } }, custom ? `${selected.weight} lb` : 'Autre'));
     };
-    if (!hold) { drawStepper(); drawWeights(); }
+    if (!hold) { drawStepper(); drawWeights(); drawLoad(); }
 
     const feedback = h('div', { class: 'feedback' },
       h('p', { class: 'small' }, hold ? 'Tenue finie. C’était comment ?' : 'Série finie. C’était comment ?'),
@@ -330,7 +337,7 @@ export function session(root) {
       cls: 'set', label: `Série ${step.round} sur ${l.rounds}${sides}`, progress: a.index / (list.length - 1), back: a.index > 1 ? prev : null,
       title: l.name, media: pose(l.art, l.name, { eager: true }),
       banner: l.soft ? 'Dos sensible : la planche se fait à quatre pattes pour moins forcer le bas du dos.' : a.feel === 'hurt' && step.exId === 'goblet' ? 'Dos qui fait mal : squat avec un haltère plus léger aujourd’hui.' : step.exId === 'row' && a.feel === 'hurt' && step.round === 1 ? 'Garde bien la main sur la chaise : c’est elle qui protège ton dos.' : null,
-      body: [hold ? null : weights, hold ? null : stepper, p.cardRules(l),
+      body: [hold ? null : weights, hold ? null : stepper, hold ? null : load, p.cardRules(l),
         h('div', { class: 'row wrap' }, h('button', { type: 'button', class: 'text-btn muted', html: icon('skip') + '<span>Sauter ce mouvement</span>', onclick: skipMove }), abandonLink())],
       clips, text: `${l.name}. Série ${step.round}. ${l.quoi}`, whyClips: [l.voice.w], whyText: l.pourquoi,
       onPrimary: () => record('ok'), onSkip: skipMove,
@@ -367,6 +374,7 @@ export function session(root) {
           h('div', {}, h('dt', {}, 'Durée'), h('dd', {}, `${Math.max(1, Math.round(record.durationSec / 60))} min`)),
           h('div', {}, h('dt', {}, 'Séries'), h('dd', {}, String(done))),
           h('div', {}, h('dt', {}, 'Total soulevé'), h('dd', {}, `${vol.toLocaleString('fr-CA')} lb`))) : null,
+        saved ? volumeDetail(record) : null,
         bonus.length ? h('section', { class: 'bonus-done' },
           h('h2', {}, 'Exercices bonus'),
           h('p', { class: 'small muted', 'data-testid': 'summary-bonus' }, saved ? `Le total soulevé compte ${extra.toLocaleString('fr-CA')} lb de bonus.` : `Total des bonus : ${extra.toLocaleString('fr-CA')} lb.`),

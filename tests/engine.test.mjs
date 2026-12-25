@@ -240,3 +240,46 @@ test('Sauvegarde JSON avec bonus : aller-retour, entrées abîmées écartées',
   const merged = S.merge(S.normalize(s), S.fromV1(v1));
   assert.equal(merged.people.homme.bonus.length, 1);
 });
+
+// ——— Haltères et historique (v2.2.1) ———
+const oneSet = (exerciseId, extra) => ({ exerciseId, sets: [{ done: true, weight: 15, reps: 10, ...extra }] });
+test('Haltères : chaque mouvement de chaque séance a son nombre exact', () => {
+  assert.deepEqual(Object.fromEntries(Object.values(LIFTS).map((l) => [l.id, l.dumbbells])), { goblet: 1, row: 1, rdl: 2, press: 2, lunge: 2, floor: 2, bridge: 1, plank: 0 });
+  for (const f of Object.values(FEELS)) for (const id of f.exercises) assert.ok([0, 1, 2].includes(LIFTS[id].dumbbells), id);
+});
+test('Total : 1 ou 2 haltères, les deux côtés comptés une seule fois chacun', () => {
+  const vol = (entries) => E.sessionVolume({ entries });
+  assert.equal(vol([oneSet('goblet')]), 150);
+  assert.equal(vol([oneSet('press')]), 300);
+  assert.equal(vol([oneSet('rdl')]), 300);
+  assert.equal(vol([oneSet('floor')]), 300);
+  assert.equal(vol([oneSet('bridge')]), 150);
+  assert.equal(vol([oneSet('plank', { weight: null, reps: null, seconds: 20 })]), 0);
+  const both = (id) => ({ exerciseId: id, sets: ['L', 'R'].map((side) => ({ done: true, weight: 15, reps: 10, side })) });
+  assert.equal(vol([both('row')]), 300);   // 1 haltère × 2 bras
+  assert.equal(vol([both('lunge')]), 600); // 2 haltères × 2 jambes
+  assert.equal(vol([{ exerciseId: 'press', sets: [{ done: false, weight: 15, reps: 10 }] }]), 0);
+});
+test('Séances déjà notées : recalculées sans toucher aux données', () => {
+  const old = S.blankState();
+  old.people.homme.sessions.push({ id: 's', startedAt: Date.parse('2026-12-24T17:00:00Z'), entries: [oneSet('goblet'), oneSet('press')] });
+  const s = S.load(memory({ 'pilier-v2': JSON.stringify(old) }));
+  assert.equal(E.sessionVolume(s.people.homme.sessions[0]), 450);
+  assert.equal(E.weekStats(s.people.homme, '2026-12-25').volume, 450);
+  assert.equal(s.people.homme.sessions[0].entries[1].sets[0].weight, 15);
+  assert.deepEqual(E.sessionBreakdown(s.people.homme.sessions[0]).map((x) => [x.id, x.volume, x.label]), [['goblet', 150, '1 haltère'], ['press', 300, '× 2 haltères']]);
+});
+test('Effacer l’historique : un profil, réglages et poids gardés, annulable', () => {
+  const s = S.blankState(), me = s.people.homme;
+  me.weights.row = 30; me.holdSec = 35; me.startWeekday = 2;
+  me.sessions.push({ id: 's', startedAt: 1, entries: [] }); me.extras.push({ kind: 'rower', startedAt: 2 }); E.putBonus(me, bonus()); E.rememberBonus(me, bonus());
+  me.backLog['2026-12-25'] = 'ok'; me.protein['2026-12-25'] = 25;
+  s.people.fille.sessions.push({ id: 'f', startedAt: 3, entries: [] });
+  const before = structuredClone(me);
+  const gone = E.clearHistory(me);
+  assert.equal(E.hasHistory(me), false);
+  assert.deepEqual([me.weights.row, me.holdSec, me.startWeekday, me.bonusLast.biceps.reps], [30, 35, 2, 17]);
+  assert.equal(s.people.fille.sessions.length, 1);
+  Object.assign(me, gone);
+  assert.deepEqual(me, before);
+});

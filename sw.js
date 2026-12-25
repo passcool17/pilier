@@ -1,6 +1,6 @@
 // Pilier hors ligne. Une version = un cache ; la nouvelle attend le bouton « Mettre à jour ».
-const CACHE = 'pilier-v2.2.0';
-const AUDIO_CACHE = 'pilier-v2.2.0-audio';
+const CACHE = 'pilier-v2.2.1';
+const AUDIO_CACHE = 'pilier-v2.2.1-audio';
 const SHELL = [
  "./",
  "index.html",
@@ -125,6 +125,7 @@ const SHELL = [
  "js/data/plans.js",
  "js/data/profiles.js",
  "js/ui/common.js",
+ "js/ui/confirm.js",
  "js/ui/dom.js",
  "js/ui/icons.js",
  "js/ui/sheet.js",

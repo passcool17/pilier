@@ -159,9 +159,9 @@ for (const [w, h] of [[915, 412], [412, 915], [1280, 800], [740, 360]]) {
   await axe(page, 'reglages');
   await page.screenshot({ path: SHOTS + '/reglages-412x915.png' });
   await page.goto(BASE); await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.waitForFunction(async () => (await (await caches.open('pilier-v2.2.0-audio')).keys()).length === 68, null, { timeout: 90000, polling: 500 });
+  await page.waitForFunction(async () => (await (await caches.open('pilier-v2.2.1-audio')).keys()).length === 68, null, { timeout: 90000, polling: 500 });
   await page.reload(); await page.locator('h1').waitFor();
-  const sw = await page.evaluate(async () => ({ caches: await caches.keys(), files: (await (await caches.open('pilier-v2.2.0')).keys()).length, svg: (await (await caches.open('pilier-v2.2.0')).keys()).filter((r) => r.url.endsWith('.svg') && r.url.includes('/exercises/')).length }));
+  const sw = await page.evaluate(async () => ({ caches: await caches.keys(), files: (await (await caches.open('pilier-v2.2.1')).keys()).length, svg: (await (await caches.open('pilier-v2.2.1')).keys()).filter((r) => r.url.endsWith('.svg') && r.url.includes('/exercises/')).length }));
   ok(sw.svg === 94 && !sw.caches.some((k) => k.includes('2.0.') || k.includes('2.1.0')), 'cache ' + JSON.stringify(sw));
   await ctx.setOffline(true);
   await page.reload(); await page.locator('h1').waitFor();

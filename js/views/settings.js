@@ -1,6 +1,9 @@
 import { h, buzz } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { openSheet } from '../ui/sheet.js';
+import { confirmDialog } from '../ui/confirm.js';
+import * as E from '../core/engine.js';
+import { PROFILES } from '../data/profiles.js';
 import { profileToggle, toast } from '../ui/common.js';
 import * as S from '../core/state.js';
 import { LIFTS } from '../data/exercises.js';
@@ -40,7 +43,7 @@ export function backupControls(done) {
 }
 
 export function settingsSheet(onClose) {
-  let sheet;
+  let sheet, erased = null; // ce qui vient d’être effacé, tant que les Réglages restent ouverts
   const draw = () => {
     const s = S.get(), me = S.person();
     const choice = (label, options, value, pick) => h('fieldset', {}, h('legend', {}, label), h('div', { class: 'segmented' },
@@ -53,7 +56,7 @@ export function settingsSheet(onClose) {
       choice('Couleurs', [['light', 'Clair'], ['dark', 'Sombre'], ['auto', 'Auto']], s.settings.theme, (v, st) => { st.settings.theme = v; }),
       choice('Bips du minuteur', onOff, s.settings.sound, (v, st) => { st.settings.sound = v; }),
       choice('Coach vocal', onOff, s.settings.voice, (v, st) => { st.settings.voice = v; if (v) play(['hello'], 'Coach vocal activé.'); else stop(); }),
-      h('fieldset', {}, h('legend', {}, 'Haltères de départ (lb)'), Object.values(LIFTS).filter((l) => l.kind !== 'hold').map((l) => {
+      h('fieldset', {}, h('legend', {}, 'Haltères de départ (lb)'), h('p', { class: 'small muted' }, 'Poids d’un seul haltère.'), Object.values(LIFTS).filter((l) => l.kind !== 'hold').map((l) => {
         const input = h('input', { type: 'number', inputmode: 'numeric', min: '5', max: '100', step: '5', value: String(me.weights[l.id] ?? 10), id: 'w-' + l.id });
         input.addEventListener('change', () => {
           const v = Number(input.value);
@@ -63,16 +66,35 @@ export function settingsSheet(onClose) {
         return h('label', { class: 'field-row', for: 'w-' + l.id }, h('span', {}, l.name), input);
       })),
       h('fieldset', {}, h('legend', {}, 'Sauvegarde'), backupControls(draw)),
+      historyBlock(s.profile, me),
       h('section', { class: 'about', 'aria-label': 'À propos des dessins' },
-        h('p', { class: 'small' }, 'Pilier 2.2.0. Dessins : ',
+        h('p', { class: 'small' }, 'Pilier 2.2.1. Dessins : ',
           h('a', { href: 'https://github.com/bryllim/workout-guide', target: '_blank', rel: 'noopener' }, 'Workout Guide'),
           ' (Everkinetic et Bryl Lim), recadrés, adaptés et complétés pour Pilier, licence ',
           h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener' }, 'CC BY-SA 4.0'), '.')),
-      h('button', { type: 'button', class: 'btn danger', onclick: () => {
-        if (!confirm('Effacer toutes les données de la nouvelle version (les deux profils) ? L’ancienne sauvegarde v1 reste dans le téléphone.')) return;
-        S.replace(S.blankState()); applyTheme(); draw();
-      } }, 'Tout effacer'));
+      h('button', { type: 'button', class: 'text-btn muted reset-all', onclick: async () => {
+        if (!await confirmDialog({ title: 'Tout effacer ?', lines: ['Historique et réglages des deux profils reviennent à zéro.', 'L’ancienne sauvegarde v1 reste dans le téléphone.'], confirm: 'Tout effacer' })) return;
+        erased = null; S.replace(S.blankState()); applyTheme(); draw();
+      } }, 'Tout effacer (les deux profils et les réglages)'));
   };
+  function historyBlock(profile, me) {
+    const who = PROFILES[profile].label, other = PROFILES[profile === 'homme' ? 'fille' : 'homme'].label;
+    const undo = erased?.profile === profile ? erased : null;
+    return h('fieldset', { class: 'history' }, h('legend', {}, 'Historique'),
+      h('p', { class: 'small muted' }, `Profil ${who}. Les réglages et les poids restent.`),
+      h('button', { type: 'button', class: 'btn danger xl', 'data-testid': 'erase-history', disabled: !E.hasHistory(me), html: icon('trash') + '<span>Effacer l’historique</span>', onclick: async () => {
+        const ok = await confirmDialog({ title: `Effacer l’historique du profil ${who} ?`, lines: [
+          'Seront effacés : les séances, les exercices bonus, le rameur, les pompes et tractions, les matins, le dos du jour et les protéines.',
+          `Gardés : tes réglages, tes poids d’haltères et le profil ${other}.`,
+          'Pour garder une copie, fais « Exporter » avant.'], confirm: 'Effacer l’historique' });
+        if (!ok) return;
+        S.update((st) => { erased = { profile, data: E.clearHistory(st.people[profile]) }; });
+        buzz(); draw();
+        sheet.body.querySelector('[data-testid="undo-erase"]')?.focus();
+      } }),
+      h('p', { class: 'small history-status', role: 'status' }, undo ? 'Historique effacé. ' : !E.hasHistory(me) ? 'Rien à effacer pour ce profil.' : '',
+        undo ? h('button', { type: 'button', class: 'text-btn', 'data-testid': 'undo-erase', onclick: () => { S.update((st) => { Object.assign(st.people[profile], undo.data); }); erased = null; buzz(); draw(); } }, 'Annuler') : null));
+  }
   sheet = openSheet('Réglages', [], { onClose });
   draw();
 }

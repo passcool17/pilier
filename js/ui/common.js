@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 import { openSheet } from './sheet.js';
 import { IMAGES, ZONES } from '../data/exercises.js';
 import { get, update } from '../core/state.js';
-import { dayKey } from '../core/engine.js';
+import { dayKey, sessionBreakdown } from '../core/engine.js';
 import { FEELS } from '../data/plans.js';
 import { PROFILES } from '../data/profiles.js';
 
@@ -98,4 +98,11 @@ export function toast(text, action) {
     action ? h('button', { type: 'button', onclick: () => { el.remove(); action.run(); } }, action.label) : null);
   document.body.append(el);
   setTimeout(() => el.remove(), 7000);
+}
+
+/** Le calcul du total d’une séance, replié par défaut. */
+export function volumeDetail(session) {
+  const rows = sessionBreakdown(session);
+  return rows.length ? h('details', { class: 'volume-detail' }, h('summary', {}, 'Voir le calcul du total'),
+    h('ul', {}, rows.map((r) => h('li', {}, h('span', {}, h('strong', {}, r.name), h('small', {}, r.label)), h('b', {}, `${r.volume.toLocaleString('fr-CA')} lb`))))) : null;
 }

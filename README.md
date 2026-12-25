@@ -1,4 +1,4 @@
-# Pilier — v2.2.0
+# Pilier — v2.2.1
 
 Séances d'haltères pour deux gabarits (Homme 5'10" · 160 lb, Fille 5'3" · 100 lb), dos protégé. PWA installable, hors ligne.
 
@@ -7,6 +7,8 @@ Séances d'haltères pour deux gabarits (Homme 5'10" · 160 lb, Fille 5'3" · 10
 - v1.0 figée : https://passcool17.github.io/pilier-v100/ (dépôt passcool17/pilier-v100)
 
 ## État
+
+v2.2.1 (25 déc. 2026) : la séance guidée compte 1 ou 2 haltères selon le mouvement (affiché sur chaque carte, avec « Voir le calcul du total » à la fin et dans Progrès). Les anciennes séances sont recalculées avec la même formule. Réglages a « Effacer l’historique » (profil choisi, avec confirmation et Annuler). Tiroir bonus : le choix 1 / 2 haltères est visible dès l’ouverture, aussi sur ordinateur.
 
 v2.2.0 (25 déc. 2026) : « Exercices bonus ». On note ce qu’on fait en plus de la séance, depuis l’écran de fin de séance ou depuis Progrès (aujourd’hui ou un jour passé) : Curl biceps, Extension triceps au-dessus de la tête, Élévations latérales, ou un exercice écrit à la main. Total = séries × répétitions × poids (× 2 avec deux haltères), derniers chiffres retenus par profil, modifier et supprimer (avec Annuler). Le total compte dans « Soulevé cette semaine ». Les données de la 2.1.1 sont gardées.
 
@@ -41,6 +43,7 @@ HTML/CSS/JS sans construction : `js/data` (contenu), `js/core` (logique), `js/ui
 ```
 npm test                              # logique
 cd /workspace/apps && python3 -m http.server 8766
+node tests/v221.mjs                   # v2.2.1 : 1 ou 2 haltères, anciens totaux, Effacer l’historique, tiroir bonus sur ordinateur
 node tests/v220.mjs                   # exercices bonus : deux entrées, total, modifier, supprimer, sauvegarde, axe, hors ligne
 node tests/v211.mjs                   # v2.1.1 : dessins sur chaque carte, pause, maintien en paysage, axe, hors ligne
 node tests/v201.mjs                   # paysage, /progres/, champ d’import, saut puis Annuler
@@ -51,10 +54,22 @@ node tests/e2e.mjs                    # Playwright 412x915, 915x412, 1280x800, c
 
 Vrai S20 FE, installation sur l'écran d'accueil, son réel, commandes au micro.
 
-## Point à savoir
+## Calcul du total
 
-La séance guidée compte le poids d’un seul haltère par série, même quand le mouvement en utilise deux ; les bonus à deux haltères comptent les deux.
+Total = répétitions × poids d’un haltère × nombre d’haltères (`dumbbells` dans `js/data/exercises.js`).
+
+| Mouvement | Haltères |
+| --- | --- |
+| Squat à la poitrine, Pont avec haltère | 1 |
+| Tirer un haltère, un bras | 1 (chaque bras est sa propre série, les deux s’additionnent) |
+| Pencher les hanches, Pousser assis, Pousser au sol | 2 |
+| Grand pas en arrière | 2 (chaque jambe est sa propre série) |
+| Planche | 0 (poids du corps) |
+
+Le total n’est pas enregistré : il est recalculé à partir des séries, donc les anciennes séances suivent la formule.
+
+« Effacer l’historique » vide, pour le profil choisi : séances, exercices bonus, rameur, pompes et tractions, matins, dos du jour, protéines. Il garde les réglages, les poids, les derniers chiffres bonus et l’autre profil.
 
 ## Prochaines étapes
 
-Contrôle par Testeur QA de la v2.2.0, puis essai de Pascal sur son S20 FE (toucher « Mettre à jour » à l’ouverture).
+Contrôle par Testeur QA de la v2.2.1, puis essai de Pascal sur son S20 FE (toucher « Mettre à jour » à l’ouverture).

@@ -197,12 +197,11 @@ body.in-player .toast { top: calc(72px + env(safe-area-inset-top)); bottom: auto
 .bonus-status .text-btn { align-self: center; }
 .bonus-delete { color: var(--clay); align-self: center; }
 
-@media (orientation: landscape) and (max-height: 560px) {
+/* Écrans larges et paysage bas : le tiroir bonus passe en deux colonnes, pour que tout soit visible à l’ouverture. */
+@media (orientation: landscape) and (max-height: 599px), (min-width: 900px) and (min-height: 600px) {
   .bonus-sheet { max-width: 880px; }
   .bonus-sheet .sheet-panel { max-height: 96dvh; }
   .bonus-sheet .grabber { display: none; }
-  .bonus-picker button { flex-direction: row; gap: 4px; padding: 4px; text-align: left; }
-  .bonus-picker .thumb, .bonus-other { width: 64px; height: 58px; flex: none; }
   .bonus-sheet .sheet-head { padding-block: 6px; }
   .bonus-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); align-items: start; }
   .bonus-foot { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--s4); padding-block: 6px; }
@@ -213,3 +212,34 @@ body.in-player .toast { top: calc(72px + env(safe-area-inset-top)); bottom: auto
 }
 .summary-links { gap: var(--s2); }
 .summary-links .btn { min-height: 58px; padding-inline: 8px; }
+@media (orientation: landscape) and (max-height: 599px), (orientation: portrait) and (max-height: 830px) {
+  .bonus-picker button { flex-direction: row; gap: 4px; padding: 4px; text-align: left; }
+  .bonus-picker .thumb, .bonus-other { width: 64px; height: 58px; flex: none; }
+}
+/* Téléphone moins haut (barre d’adresse visible) : dessins plus petits. */
+@media (orientation: portrait) and (max-height: 880px) {
+  .bonus-picker .thumb, .bonus-other { height: 56px; }
+  .bonus-form { gap: var(--s2); }
+}
+@media (orientation: portrait) and (max-height: 830px) {
+  .bonus-sheet .sheet-panel { max-height: 96dvh; }
+  .bonus-sheet .grabber { display: none; }
+}
+
+/* Calcul du total, historique, confirmation */
+.load-line { text-align: center; }
+.load-line strong { display: block; color: var(--brand-ink); }
+.volume-detail ul { display: flex; flex-direction: column; }
+.volume-detail li { display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 6px 0; }
+.volume-detail li + li { border-top: 1px solid var(--line); }
+.volume-detail li span { display: flex; flex-direction: column; min-width: 0; }
+.volume-detail li small { color: var(--muted); font-size: 13.5px; }
+.volume-detail li b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.history-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s2); min-height: 1lh; }
+.history-status .text-btn { align-self: center; }
+.reset-all { align-self: center; text-align: center; }
+dialog.confirm { border: 0; padding: 0; background: transparent; color: var(--ink); width: min(420px, calc(100% - 32px)); max-height: calc(100dvh - 24px); }
+dialog.confirm::backdrop { background: var(--scrim); }
+.confirm-box { display: flex; flex-direction: column; gap: var(--s3); background: var(--surface); border-radius: var(--r); padding: var(--s4); }
+.confirm-box h2 { text-wrap: balance; }
+.confirm-box .btn { flex: none; }
