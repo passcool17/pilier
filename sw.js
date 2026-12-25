@@ -1,6 +1,6 @@
 // Pilier hors ligne. Une version = un cache ; la nouvelle attend le bouton « Mettre à jour ».
-const CACHE = 'pilier-v2.1.1';
-const AUDIO_CACHE = 'pilier-v2.1.1-audio';
+const CACHE = 'pilier-v2.2.0';
+const AUDIO_CACHE = 'pilier-v2.2.0-audio';
 const SHELL = [
  "./",
  "index.html",
@@ -15,6 +15,9 @@ const SHELL = [
  "exercises/svg/arm-circles-1.svg",
  "exercises/svg/arm-circles-2.svg",
  "exercises/svg/arm-circles-3.svg",
+ "exercises/svg/biceps-curl-1.svg",
+ "exercises/svg/biceps-curl-2.svg",
+ "exercises/svg/biceps-curl-3.svg",
  "exercises/svg/bird-dog-1.svg",
  "exercises/svg/bird-dog-2.svg",
  "exercises/svg/bird-dog-3.svg",
@@ -53,6 +56,8 @@ const SHELL = [
  "exercises/svg/ham-step-1.svg",
  "exercises/svg/ham-step-2.svg",
  "exercises/svg/ham-step-3.svg",
+ "exercises/svg/lateral-raise-2.svg",
+ "exercises/svg/lateral-raise-3.svg",
  "exercises/svg/hinge-1.svg",
  "exercises/svg/hinge-2.svg",
  "exercises/svg/hinge-3.svg",
@@ -90,6 +95,9 @@ const SHELL = [
  "exercises/svg/shower-foot-1.svg",
  "exercises/svg/shower-foot-2.svg",
  "exercises/svg/shower-foot-3.svg",
+ "exercises/svg/triceps-extension-1.svg",
+ "exercises/svg/triceps-extension-2.svg",
+ "exercises/svg/triceps-extension-3.svg",
  "exercises/svg/upper-back-1.svg",
  "exercises/svg/upper-back-2.svg",
  "exercises/svg/upper-back-3.svg",
@@ -121,6 +129,7 @@ const SHELL = [
  "js/ui/icons.js",
  "js/ui/sheet.js",
  "js/ui/silhouette.js",
+ "js/views/bonus.js",
  "js/views/corps.js",
  "js/views/guide.js",
  "js/views/home.js",

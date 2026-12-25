@@ -75,7 +75,7 @@ test('Jours, semaine, série et volume (heure de Toronto)', () => {
   assert.equal(E.streak(new Set(['2026-12-22', '2026-12-23']), '2026-12-24'), 2);
   const t = Date.parse('2026-12-23T17:00:00Z');
   const me = { sessions: [{ startedAt: t, entries: [{ exerciseId: 'goblet', sets: sets(3) }] }], extras: [] };
-  assert.deepEqual(E.weekStats(me, '2026-12-24'), { days: 1, sessions: 1, sets: 3, volume: 540 });
+  assert.deepEqual(E.weekStats(me, '2026-12-24'), { days: 1, sessions: 1, sets: 3, bonus: 0, volume: 540 });
   assert.equal(E.loadHistory(me, 'goblet')[0].weight, 15);
 });
 
@@ -132,7 +132,7 @@ test('Contenu : chaque mouvement a ses textes, ses images et ses voix ; aucun ja
     assert.ok(m.zones.length, m.name);
   }
   const used = new Set(Object.values(IMAGES).flatMap((i) => i.parts.flatMap((p) => [...p.frames, p.still])));
-  assert.equal(used.size, 86);
+  assert.equal(used.size, 94);
   for (const f of used) assert.ok(fs.existsSync(new URL(f, root)), f);
   const clips = [...Object.values(LIFTS).flatMap((l) => Object.values(l.voice)), ...MORNING.map((m) => m.clip), SHOWER.clip];
   for (const c of clips) assert.ok(fs.existsSync(new URL(`audio/${c}.mp3`, root)), c);
@@ -164,4 +164,79 @@ test('Annuler après un saut : retour à la carte du mouvement sauté', () => {
   assert.equal(steps[active.index].exId, exId);
   assert.deepEqual(active.skipped, ['row']);
   assert.equal(active.restUntil, null);
+});
+
+// ——— Exercices bonus (v2.2.0) ———
+const bonus = (x) => ({ id: 'b1', day: '2026-12-25', createdAt: Date.parse('2026-12-25T17:00:00Z'), preset: 'biceps', name: 'Curl biceps', sets: 3, reps: 17, weight: 15, mode: 'two', ...x });
+test('Bonus : total avec 1 ou 2 haltères, et les trois exercices proposés', () => {
+  assert.equal(E.bonusVolume(bonus()), 1530);
+  assert.equal(E.bonusVolume(bonus({ mode: 'one', reps: 15 })), 675);
+  assert.equal(E.bonusVolume(bonus({ weight: 7, reps: 15 })), 630);
+  assert.deepEqual(data.BONUS.map((b) => [b.sets, b.reps, b.weight, b.mode]), [[3, 17, 15, 'two'], [3, 15, 15, 'one'], [3, 15, 7, 'two']]);
+  assert.deepEqual(data.BONUS.map(E.bonusVolume), [1530, 675, 630]);
+  for (const b of data.BONUS) assert.ok(IMAGES[b.art], b.name);
+});
+test('Bonus : compte dans la semaine et les jours faits, même sans séance', () => {
+  const me = S.blankPerson('homme');
+  E.putBonus(me, bonus());
+  E.putBonus(me, bonus({ id: 'b0', day: '2026-12-13' })); // semaine d’avant
+  const w = E.weekStats(me, '2026-12-25');
+  assert.deepEqual([w.volume, w.bonus, w.days, w.sessions, w.sets], [1530, 1530, 1, 0, 0]);
+  me.sessions.push({ id: 's', startedAt: Date.parse('2026-12-24T17:00:00Z'), entries: [{ exerciseId: 'goblet', sets: sets(3) }] });
+  assert.equal(E.weekStats(me, '2026-12-25').volume, 1530 + 540);
+  assert.equal(E.streak(E.activeDays(me), '2026-12-25'), 2);
+});
+test('Bonus : ajouter, modifier, supprimer, remettre', () => {
+  const me = S.blankPerson('homme');
+  E.putBonus(me, bonus());
+  E.putBonus(me, bonus({ reps: 20 }));
+  assert.equal(me.bonus.length, 1);
+  assert.equal(E.dayBonus(me, '2026-12-25')[0].reps, 20);
+  const gone = E.removeBonus(me, 'b1');
+  assert.equal(me.bonus.length, 0);
+  assert.equal(E.removeBonus(me, 'b1'), null);
+  E.putBonus(me, gone);
+  assert.equal(me.bonus[0].reps, 20);
+});
+test('Bonus : derniers chiffres retenus par profil et par exercice', () => {
+  const store = memory();
+  S.init(store);
+  S.update((s, me) => { E.rememberBonus(me, bonus({ reps: 18, weight: 20 })); });
+  S.update((s) => { s.profile = 'fille'; });
+  assert.equal(E.lastBonus(S.person(), 'biceps'), null);
+  S.update((s, me) => { E.rememberBonus(me, bonus({ reps: 10, weight: 8 })); E.rememberBonus(me, bonus({ preset: null, name: ' Haussements ' })); });
+  const s = S.load(store);
+  assert.equal(E.lastBonus(s.people.homme, 'biceps').weight, 20);
+  assert.equal(E.lastBonus(s.people.fille, 'biceps').weight, 8);
+  assert.equal(E.lastBonus(s.people.fille, E.bonusKey(null, 'haussements')).name, 'Haussements');
+  assert.equal(E.lastBonus(s.people.homme, E.bonusKey(null, 'constructor')), null);
+});
+test('Données 2.1.1 gardées telles quelles ; anciennes sauvegardes importées', () => {
+  const old = S.fromV1(v1);
+  for (const p of Object.values(old.people)) { delete p.bonus; delete p.bonusLast; }
+  const store = memory({ 'pilier-v2': JSON.stringify(old) });
+  const now = S.load(store);
+  for (const id of ['homme', 'fille']) {
+    const { bonus: b, bonusLast, ...rest } = now.people[id];
+    assert.deepEqual([b, bonusLast], [[], {}]);
+    assert.deepEqual(rest, old.people[id]);
+  }
+  const back = S.importJSON(JSON.stringify({ app: 'pilier', data: old }));
+  assert.deepEqual(back.people.homme.bonus, []);
+  assert.equal(back.people.fille.sessions.length, 1);
+});
+test('Sauvegarde JSON avec bonus : aller-retour, entrées abîmées écartées', () => {
+  const s = S.blankState();
+  E.putBonus(s.people.homme, bonus());
+  E.putBonus(s.people.fille, bonus({ id: 'b2', preset: null, name: 'Haussements', weight: 0 }));
+  E.rememberBonus(s.people.homme, bonus());
+  const back = S.importJSON(S.exportJSON(s));
+  assert.deepEqual(back.people.homme.bonus, [bonus()]);
+  assert.equal(back.people.fille.bonus[0].name, 'Haussements');
+  assert.deepEqual(back.people.homme.bonusLast, s.people.homme.bonusLast);
+  s.people.homme.bonus.push(bonus({ id: 'x', sets: 0 }), bonus({ id: 'y', day: 'hier' }), bonus({ id: 'z', name: ' ' }), null);
+  assert.equal(S.normalize(s).people.homme.bonus.length, 1);
+  // La reprise de l’ancienne app ne double ni n’efface les bonus.
+  const merged = S.merge(S.normalize(s), S.fromV1(v1));
+  assert.equal(merged.people.homme.bonus.length, 1);
 });

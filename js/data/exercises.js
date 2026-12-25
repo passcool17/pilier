@@ -16,8 +16,15 @@ export const IMAGES = {
   press: art('seated-press', [3, 2, 1], 1), lunge: art('reverse-lunge', [3, 2, 1], 2), floor: art('floor-press', [3, 2, 1], 3),
   bridge: art('dumbbell-bridge', [3, 2, 1], 1),
   plank: { parts: [part('plank', [1], 1, 'Planche'), part('bird-dog', [1, 2, 3], 1, 'Quatre pattes')] },
+  curl: art('biceps-curl', [3, 2, 1], 1), 'triceps-up': art('triceps-extension', [3, 2, 1], 1), lateral: art('lateral-raise', [3, 2], 2),
   pushup: art('push-up', [1, 2, 3]), chinup: art('chin-up', [3, 2, 1], 1), rower: art('rowing', [3, 2, 1], 1), kundalini: art('seated-prayer', [1]),
 };
+// Exercices bonus proposés en un toucher. weight = un haltère ; mode = un ou deux haltères.
+export const BONUS = [
+  { id: 'biceps', name: 'Curl biceps', art: 'curl', sets: 3, reps: 17, weight: 15, mode: 'two' },
+  { id: 'triceps', name: 'Extension triceps au-dessus de la tête', art: 'triceps-up', sets: 3, reps: 15, weight: 15, mode: 'one' },
+  { id: 'lateral', name: 'Élévations latérales', art: 'lateral', sets: 3, reps: 15, weight: 7, mode: 'two' },
+];
 export const ZONES = {
   lombaires: 'Bas du dos',
   jambes: 'Jambes et fessiers',

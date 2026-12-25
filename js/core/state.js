@@ -6,7 +6,7 @@ export const KEY = 'pilier-v2';
 export const V1_KEY = 'pilier-v1';
 const PEOPLE = ['homme', 'fille'];
 
-export const blankPerson = (id) => ({ weights: { ...PROFILES[id].charges }, holdSec: 20, startWeekday: 1, sessions: [], extras: [], backLog: {}, protein: {}, active: null, morning: null });
+export const blankPerson = (id) => ({ weights: { ...PROFILES[id].charges }, holdSec: 20, startWeekday: 1, sessions: [], extras: [], bonus: [], bonusLast: {}, backLog: {}, protein: {}, active: null, morning: null });
 export const blankState = () => ({
   v: 2,
   profile: 'homme',
@@ -45,6 +45,28 @@ function cleanExtra(e) {
   if (!startedAt || typeof e.kind !== 'string') return null;
   return { id: String(e.id ?? e.kind + startedAt), kind: e.kind, startedAt, durationSec: num(e.durationSec, 0), level: num(e.level), count: num(e.count), dist: num(e.dist), cal: num(e.cal), sets: Array.isArray(e.sets) ? e.sets.map((n) => num(n, 0)) : null };
 }
+const between = (x, min, max) => { const n = num(x); return n === null || n < min || n > max ? null : n; };
+function cleanNumbers(x) {
+  const sets = between(x?.sets, 1, 20), reps = between(x?.reps, 1, 100), weight = between(x?.weight, 0, 200);
+  return sets === null || reps === null || weight === null ? null : { sets, reps, weight, mode: x.mode === 'two' ? 'two' : 'one' };
+}
+const PRESETS = ['biceps', 'triceps', 'lateral'];
+function cleanBonus(b) {
+  const numbers = cleanNumbers(b);
+  const name = typeof b?.name === 'string' ? b.name.trim().slice(0, 40) : '';
+  const day = typeof b?.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(b.day) && !Number.isNaN(Date.parse(b.day)) ? b.day : null;
+  if (!numbers || !name || !day) return null;
+  const createdAt = num(b.createdAt, Date.parse(day + 'T12:00:00Z'));
+  return { id: String(b.id ?? 'b' + createdAt), day, createdAt, preset: PRESETS.includes(b.preset) ? b.preset : null, name, ...numbers };
+}
+function cleanBonusLast(memory) {
+  const out = {};
+  for (const [key, v] of Object.entries(obj(memory))) {
+    const numbers = cleanNumbers(v);
+    if (numbers) out[key] = typeof v.name === 'string' ? { ...numbers, name: v.name.slice(0, 40) } : numbers;
+  }
+  return out;
+}
 function mergeById(a, b) {
   const seen = new Set(a.map((x) => x.kind + ':' + x.startedAt));
   return [...a, ...b.filter((x) => !seen.has(x.kind + ':' + x.startedAt))].sort((x, y) => y.startedAt - x.startedAt);
@@ -75,6 +97,8 @@ export function normalize(raw) {
     t.startWeekday = num(p.startWeekday, 1);
     t.sessions = arr(p.sessions).map(cleanSession).filter(Boolean);
     t.extras = arr(p.extras).map(cleanExtra).filter(Boolean);
+    t.bonus = arr(p.bonus).map(cleanBonus).filter(Boolean);
+    t.bonusLast = cleanBonusLast(p.bonusLast);
     t.backLog = cleanBackLog(p.backLog);
     t.protein = { ...obj(p.protein) };
     t.active = p.active && typeof p.active === 'object' && num(p.active.startedAt) && p.active.results && Array.isArray(p.active.skipped) ? p.active : null;
@@ -126,6 +150,9 @@ export function merge(base, extra) {
     const seen = new Set(a.sessions.map((x) => x.startedAt));
     a.sessions = [...a.sessions, ...b.sessions.filter((x) => !seen.has(x.startedAt))].sort((x, y) => y.startedAt - x.startedAt);
     a.extras = mergeById(a.extras, b.extras);
+    const known = new Set(a.bonus.map((x) => x.id));
+    a.bonus = [...a.bonus, ...b.bonus.filter((x) => !known.has(x.id))];
+    a.bonusLast = { ...b.bonusLast, ...a.bonusLast };
     a.backLog = { ...b.backLog, ...a.backLog };
     a.protein = { ...b.protein, ...a.protein };
   }

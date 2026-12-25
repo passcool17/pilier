@@ -8,6 +8,7 @@ import * as E from '../core/engine.js';
 import { countdown, clock, beep, unlockAudio, keepAwake } from '../core/timer.js';
 import * as V from '../core/voice.js';
 import { LIFTS, MORNING, SHOWER, AFTER } from '../data/exercises.js';
+import { bonusSheet, bonusRow } from './bonus.js';
 import { FEELS } from '../data/plans.js';
 import { WEIGHTS } from '../data/profiles.js';
 
@@ -349,26 +350,35 @@ export function session(root) {
 
   function summaryCard() {
     const { record, done, tips, saved } = summary;
-    const vol = E.sessionVolume(record);
+    const day = E.dayKey(record.startedAt), bonus = E.dayBonus(S.person(), day);
+    const extra = bonus.reduce((t, b) => t + E.bonusVolume(b), 0);
+    const vol = E.sessionVolume(record) + extra;
+    // Après un ajout, la fiche et les totaux se redessinent (et le bouton garde le focus).
+    const refresh = () => { if (!root.querySelector('.player.summary')) return; summaryCard(); root.querySelector('[data-testid="add-bonus"]')?.focus({ preventScroll: true }); };
     const apply = (t, button) => {
       S.update((s, me) => { if (t.kind === 'time' || (t.seconds && t.kind === 'keep')) me.holdSec = t.seconds; else me.weights[t.exId] = t.weight; });
       button.textContent = 'Réglé'; button.disabled = true; buzz();
     };
     p.card({
-      label: 'Séance terminée', title: saved ? 'Bien joué.' : 'Rien à enregistrer.', sub: saved ? 'La séance est dans tes progrès.' : 'Aucune série faite : rien n’a été ajouté.',
+      label: 'Séance terminée', cls: 'summary', title: saved || bonus.length ? 'Bien joué.' : 'Rien à enregistrer.', sub: saved ? 'La séance est dans tes progrès.' : bonus.length ? 'Tes exercices bonus sont dans tes progrès.' : 'Aucune série faite : rien n’a été ajouté.',
       clips: [], text: saved ? 'Séance terminée. Bien joué.' : '',
       body: [
         saved ? h('dl', { class: 'stats' },
           h('div', {}, h('dt', {}, 'Durée'), h('dd', {}, `${Math.max(1, Math.round(record.durationSec / 60))} min`)),
           h('div', {}, h('dt', {}, 'Séries'), h('dd', {}, String(done))),
           h('div', {}, h('dt', {}, 'Total soulevé'), h('dd', {}, `${vol.toLocaleString('fr-CA')} lb`))) : null,
+        bonus.length ? h('section', { class: 'bonus-done' },
+          h('h2', {}, 'Exercices bonus'),
+          h('p', { class: 'small muted', 'data-testid': 'summary-bonus' }, saved ? `Le total soulevé compte ${extra.toLocaleString('fr-CA')} lb de bonus.` : `Total des bonus : ${extra.toLocaleString('fr-CA')} lb.`),
+          h('ul', { class: 'bonus-list' }, bonus.map((b) => bonusRow(b, { onChange: refresh, edit: (x) => bonusSheet({ day, id: x.id, onClose: refresh }) })))) : null,
         tips.length ? [h('h2', {}, 'Pour la prochaine fois'), h('ul', { class: 'tips' }, tips.map((t) => {
           const changes = t.kind === 'up' || t.kind === 'down' || t.kind === 'time';
           const b = changes ? h('button', { type: 'button', class: 'chip' }, 'Appliquer') : null;
           b?.addEventListener('click', () => apply(t, b));
           return h('li', { class: t.kind }, h('span', {}, t.text), b);
         }))] : null],
-      foot: [h('a', { class: 'btn primary xl', href: '#/' }, 'Retour à l’accueil'), h('a', { class: 'btn', href: '#/progres' }, 'Voir mes progrès')],
+      foot: [h('button', { type: 'button', class: 'btn xl', 'data-testid': 'add-bonus', html: icon('plus') + '<span>Ajouter des exercices bonus</span>', onclick: () => { buzz(); bonusSheet({ day, onClose: refresh }); } }),
+        h('div', { class: 'row summary-links' }, h('a', { class: 'btn primary grow', href: '#/' }, 'Retour à l’accueil'), h('a', { class: 'btn grow', href: '#/progres' }, 'Voir mes progrès'))],
     });
   }
 

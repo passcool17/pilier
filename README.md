@@ -1,4 +1,4 @@
-# Pilier — v2.1.1
+# Pilier — v2.2.0
 
 Séances d'haltères pour deux gabarits (Homme 5'10" · 160 lb, Fille 5'3" · 100 lb), dos protégé. PWA installable, hors ligne.
 
@@ -7,6 +7,8 @@ Séances d'haltères pour deux gabarits (Homme 5'10" · 160 lb, Fille 5'3" · 10
 - v1.0 figée : https://passcool17.github.io/pilier-v100/ (dépôt passcool17/pilier-v100)
 
 ## État
+
+v2.2.0 (25 déc. 2026) : « Exercices bonus ». On note ce qu’on fait en plus de la séance, depuis l’écran de fin de séance ou depuis Progrès (aujourd’hui ou un jour passé) : Curl biceps, Extension triceps au-dessus de la tête, Élévations latérales, ou un exercice écrit à la main. Total = séries × répétitions × poids (× 2 avec deux haltères), derniers chiffres retenus par profil, modifier et supprimer (avec Annuler). Le total compte dans « Soulevé cette semaine ». Les données de la 2.1.1 sont gardées.
 
 v2.1.1 (25 déc. 2026) : les 5 points faibles de la v2.1.0 corrigés. Les 9 dessins maison sont recomposés à partir de vrais traits Workout Guide ; tirage sans genou sur le banc ; chaise sous la main pour le devant de la cuisse ; « Haut du dos » animé en 3 images ; espace entre les pieds et les boutons Hanches/Bras/Dos.
 
@@ -23,6 +25,8 @@ Les anciennes images JPG restent dans l’historique git (commit `c1d08e0`).
 - Accueil et Guide : silhouette face et dos à toucher, zones travaillées, bas du dos protégé.
 - Dos du jour : Ça va (8 mouvements) / Raide (7) / Mal (5).
 - Lecteur plein écran, une carte à la fois, pour le matin et la séance ; minuteurs, écran maintenu allumé, Trop dur / Juste bien / Facile.
+- Exercices bonus : `js/views/bonus.js` ; données `people.<profil>.bonus` et `bonusLast` dans `pilier-v2` (aussi dans la sauvegarde JSON).
+- Calendrier : toucher un jour montre ce qui a été fait.
 - Poids du corps, rameur, progrès (calendrier, charges, volume, journal, protéines), réglages, sauvegarde JSON, thème sombre.
 - Coach vocal : 68 clips ; commandes vocales si le navigateur les permet.
 - Données dans le téléphone ; celles de la v1 sont reprises sans être effacées.
@@ -37,6 +41,7 @@ HTML/CSS/JS sans construction : `js/data` (contenu), `js/core` (logique), `js/ui
 ```
 npm test                              # logique
 cd /workspace/apps && python3 -m http.server 8766
+node tests/v220.mjs                   # exercices bonus : deux entrées, total, modifier, supprimer, sauvegarde, axe, hors ligne
 node tests/v211.mjs                   # v2.1.1 : dessins sur chaque carte, pause, maintien en paysage, axe, hors ligne
 node tests/v201.mjs                   # paysage, /progres/, champ d’import, saut puis Annuler
 node tests/e2e.mjs                    # Playwright 412x915, 915x412, 1280x800, contraste, cibles, hors ligne
@@ -46,6 +51,10 @@ node tests/e2e.mjs                    # Playwright 412x915, 915x412, 1280x800, c
 
 Vrai S20 FE, installation sur l'écran d'accueil, son réel, commandes au micro.
 
+## Point à savoir
+
+La séance guidée compte le poids d’un seul haltère par série, même quand le mouvement en utilise deux ; les bonus à deux haltères comptent les deux.
+
 ## Prochaines étapes
 
-Contrôle par Testeur QA de la v2.1.1, puis essai de Pascal sur son S20 FE (toucher « Mettre à jour » à l’ouverture).
+Contrôle par Testeur QA de la v2.2.0, puis essai de Pascal sur son S20 FE (toucher « Mettre à jour » à l’ouverture).

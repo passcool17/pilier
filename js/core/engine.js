@@ -135,9 +135,32 @@ export function suggest(exId, sets, history = []) {
 export const sessionVolume = (s) => (s.entries || []).reduce((t, e) => t + e.sets.reduce((a, x) => a + (x.done && x.weight && x.reps ? x.weight * x.reps : 0), 0), 0);
 export const sessionSets = (s) => (s.entries || []).reduce((t, e) => t + e.sets.filter((x) => x.done).length, 0);
 
-/** Jours où quelque chose a été fait (matin, séance, rameur…). */
+// ——— Exercices bonus ———
+export const bonusVolume = (b) => (b.sets || 0) * (b.reps || 0) * (b.weight || 0) * (b.mode === 'two' ? 2 : 1);
+export const bonusKey = (preset, name = '') => preset ?? 'autre:' + name.trim().toLocaleLowerCase('fr-CA');
+export const dayBonus = (person, day) => (person.bonus || []).filter((b) => b.day === day).sort((a, b) => a.createdAt - b.createdAt);
+/** Ajoute, ou remplace l’entrée de même identifiant. */
+export function putBonus(person, entry) {
+  const list = (person.bonus ||= []);
+  const at = list.findIndex((b) => b.id === entry.id);
+  if (at < 0) list.push({ ...entry }); else list[at] = { ...entry };
+}
+export function removeBonus(person, id) {
+  const at = (person.bonus || []).findIndex((b) => b.id === id);
+  return at < 0 ? null : person.bonus.splice(at, 1)[0];
+}
+/** Retient les derniers chiffres de chaque exercice (et le nom, pour les exercices ajoutés à la main). */
+export function rememberBonus(person, { preset, name, sets, reps, weight, mode }) {
+  const memory = (person.bonusLast ||= {}), key = bonusKey(preset, name);
+  delete memory[key]; // le plus récent passe à la fin
+  memory[key] = { sets, reps, weight, mode, ...(preset ? {} : { name: name.trim() }) };
+}
+export const lastBonus = (person, key) => (person.bonusLast && Object.hasOwn(person.bonusLast, key) ? person.bonusLast[key] : null);
+
+/** Jours où quelque chose a été fait (matin, séance, rameur, bonus…). */
 export function activeDays(person) {
-  return new Set([...(person.sessions || []), ...(person.extras || [])].map((x) => dayKey(x.startedAt)));
+  const timed = [...(person.sessions || []), ...(person.extras || [])].map((x) => dayKey(x.startedAt));
+  return new Set([...timed, ...(person.bonus || []).map((b) => b.day)]);
 }
 export function streak(days, today = dayKey()) {
   let k = days.has(today) ? today : addDays(today, -1), n = 0;
@@ -148,7 +171,8 @@ export function weekStats(person, today = dayKey()) {
   const keys = new Set(weekKeys(today));
   const sessions = (person.sessions || []).filter((s) => keys.has(dayKey(s.startedAt)));
   const days = [...activeDays(person)].filter((d) => keys.has(d));
-  return { days: days.length, sessions: sessions.length, sets: sessions.reduce((a, s) => a + sessionSets(s), 0), volume: sessions.reduce((a, s) => a + sessionVolume(s), 0) };
+  const bonus = (person.bonus || []).filter((b) => keys.has(b.day)).reduce((a, b) => a + bonusVolume(b), 0);
+  return { days: days.length, sessions: sessions.length, sets: sessions.reduce((a, s) => a + sessionSets(s), 0), bonus, volume: sessions.reduce((a, s) => a + sessionVolume(s), 0) + bonus };
 }
 export function loadHistory(person, exId) {
   return (person.sessions || [])

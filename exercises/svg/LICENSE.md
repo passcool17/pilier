@@ -27,6 +27,11 @@ Changements : cadrage recentré en 4:3, couleur choisie par le thème ; sur over
 - cross-body-* : cross-body-shoulder-stretch (images 1, 3)
 - overhead-triceps-* : overhead-tricep-extension (images 1)
 
+## Exercices bonus (images remises à la même échelle, pieds alignés, traits épais affinés)
+- biceps-curl-* : bicep-curl (images 1, 2, 3)
+- triceps-extension-* : dumbbell-overhead-tricep-extension (images 1, 2, 3)
+- lateral-raise-* : lateral-raise (images 2, 3)
+
 ## Adaptés d’un dessin Workout Guide (même licence)
 - quad-stretch-* : standing-quad-stretch, avec une chaise ajoutée sous la main
 - one-arm-row-* : one-arm-dumbbell-row, les deux pieds au sol (sans genou sur le banc)
