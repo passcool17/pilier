@@ -8,7 +8,7 @@ Séances d'haltères pour deux gabarits (Homme 5'10" · 160 lb, Fille 5'3" · 10
 
 ## État
 
-v2.2.2 (25 déc. 2026) : lien « Kundalini · Sadhana » (https://passcool17.github.io/sadhana/) sur l’Accueil, dans le Guide et dans Réglages. L’ancien lien du Guide vers la version grok.me est remplacé.
+v2.2.2 (25 déc. 2026) : lien « Kundalini · Sadhana » (https://passcool17.github.io/sadhana/) sur l’Accueil, dans le Guide et dans Réglages. L’ancien lien du Guide vers la version grok.me est remplacé. Correctif : la fenêtre Réglages pouvait se décaler et laisser voir l’accueil sous elle ; elle reste collée au bas de l’écran.
 
 v2.2.1 (25 déc. 2026) : la séance guidée compte 1 ou 2 haltères selon le mouvement (affiché sur chaque carte, avec « Voir le calcul du total » à la fin et dans Progrès). Les anciennes séances sont recalculées avec la même formule. Réglages a « Effacer l’historique » (profil choisi, avec confirmation et Annuler). Tiroir bonus : le choix 1 / 2 haltères est visible dès l’ouverture, aussi sur ordinateur.
 

@@ -1,4 +1,5 @@
 // Pilier hors ligne. Une version = un cache ; la nouvelle attend le bouton « Mettre à jour ».
+// Révision b : les tiroirs (Réglages…) restent collés au bas de l’écran.
 const CACHE = 'pilier-v2.2.2';
 const AUDIO_CACHE = 'pilier-v2.2.2-audio';
 const SHELL = [

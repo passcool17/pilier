@@ -44,8 +44,14 @@ for (const [w, h, scheme] of [[412, 915, 'light'], [412, 915, 'dark'], [915, 412
   await page.goto(BASE + '#/guide'); await page.getByText('En option : Sadhana').waitFor();
   await check('guide', page);
   await page.goto(BASE + '#/'); await page.getByRole('button', { name: 'Réglages', exact: true }).click();
-  await page.locator('dialog.sheet').waitFor();
+  await page.locator('dialog.sheet').waitFor(); await page.waitForTimeout(600);
+  const pinned = () => page.evaluate(() => { const d = document.querySelector('dialog.sheet'); d.scrollTop = 500; return d.scrollTop === 0 && Math.abs(document.querySelector('.sheet-panel').getBoundingClientRect().bottom - innerHeight) <= 1; });
+  ok(await pinned(), id + ' Réglages : tiroir collé au bas à l’ouverture');
   await check('reglages', page.locator('dialog.sheet'));
+  ok(await pinned(), id + ' Réglages : tiroir collé au bas après défilement');
+  await page.mouse.move(w / 2, h - 100); await page.locator('dialog .sheet-body').evaluate((e) => { e.scrollTop = 0; });
+  await page.mouse.wheel(0, 600); await page.waitForTimeout(400);
+  ok(await page.locator('dialog .sheet-body').evaluate((e) => e.scrollTop > 100), id + ' Réglages : le contenu défile');
   if (w === 412) {
     // Le toucher ouvre Sadhana dans un nouvel onglet (réponse simulée : on ne teste que le lien).
     await ctx.route(URL_S + '**', (r) => r.fulfill({ contentType: 'text/html', body: '<title>Sadhana</title><link rel="icon" href="data:,">' }));
