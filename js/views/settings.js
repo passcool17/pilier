@@ -4,7 +4,7 @@ import { openSheet } from '../ui/sheet.js';
 import { confirmDialog } from '../ui/confirm.js';
 import * as E from '../core/engine.js';
 import { PROFILES } from '../data/profiles.js';
-import { profileToggle, toast } from '../ui/common.js';
+import { profileToggle, toast, sadhanaLink } from '../ui/common.js';
 import * as S from '../core/state.js';
 import { LIFTS } from '../data/exercises.js';
 import { play, stop } from '../core/voice.js';
@@ -67,8 +67,9 @@ export function settingsSheet(onClose) {
       })),
       h('fieldset', {}, h('legend', {}, 'Sauvegarde'), backupControls(draw)),
       historyBlock(s.profile, me),
+      h('fieldset', {}, h('legend', {}, 'Mes autres apps'), sadhanaLink()),
       h('section', { class: 'about', 'aria-label': 'À propos des dessins' },
-        h('p', { class: 'small' }, 'Pilier 2.2.1. Dessins : ',
+        h('p', { class: 'small' }, 'Pilier 2.2.2. Dessins : ',
           h('a', { href: 'https://github.com/bryllim/workout-guide', target: '_blank', rel: 'noopener' }, 'Workout Guide'),
           ' (Everkinetic et Bryl Lim), recadrés, adaptés et complétés pour Pilier, licence ',
           h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener' }, 'CC BY-SA 4.0'), '.')),

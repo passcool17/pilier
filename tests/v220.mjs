@@ -237,7 +237,7 @@ for (const [w, h, scheme] of [[915, 412, 'light'], [915, 412, 'dark'], [740, 360
 {
   const { ctx, page } = await open({ width: 412, height: 915 });
   await page.goto(BASE); await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.waitForFunction(async () => (await caches.keys()).includes('pilier-v2.2.1'));
+  await page.waitForFunction(async () => (await caches.keys()).includes('pilier-v2.2.2'));
   notes.caches = await page.evaluate(async () => caches.keys());
   await page.reload(); await page.locator('h1').waitFor();
   await ctx.setOffline(true);
@@ -247,7 +247,7 @@ for (const [w, h, scheme] of [[915, 412, 'light'], [915, 412, 'dark'], [740, 360
   for (const p of ['biceps', 'triceps', 'lateral']) ok(await sheet(page).locator('[data-preset="' + p + '"] img').evaluate((i) => i.naturalWidth === 640), 'hors ligne dessin ' + p);
   await add(page);
   ok((await stored(page)).people.homme.bonus.length === 1, 'hors ligne : ajout');
-  notes.svgCached = await page.evaluate(async () => (await (await caches.open('pilier-v2.2.1')).keys()).filter((r) => r.url.endsWith('.svg') && r.url.includes('/exercises/')).length);
+  notes.svgCached = await page.evaluate(async () => (await (await caches.open('pilier-v2.2.2')).keys()).filter((r) => r.url.endsWith('.svg') && r.url.includes('/exercises/')).length);
   ok(notes.svgCached === 94, 'dessins en cache ' + notes.svgCached);
   await ctx.close();
 }

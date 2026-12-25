@@ -2,7 +2,7 @@ import { h, buzz } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { openSheet } from '../ui/sheet.js';
 import { silhouette } from '../ui/silhouette.js';
-import { feelPicker, header, moveRow, profileToggle, thumb, todayFeel } from '../ui/common.js';
+import { feelPicker, header, moveRow, profileToggle, thumb, sadhanaLink, todayFeel } from '../ui/common.js';
 import { settingsSheet } from './settings.js';
 import { get, person } from '../core/state.js';
 import * as E from '../core/engine.js';
@@ -69,7 +69,8 @@ export default function home(root) {
       h('nav', { class: 'tiles', 'aria-label': 'Aussi' },
         [['#/corps', 'body', 'Poids du corps'], ['#/rameur', 'waves', 'Rameur'], ['#/guide', 'book', 'Guide'], ['#/progres', 'chart', 'Progrès']]
           .map(([href, i, label]) => h('a', { href, class: 'tile', html: icon(i) + `<span>${label}</span>` }))),
-      h('p', { class: 'muted small' }, `${PROFILES[s.profile].depart} Protéines : ${PROFILES[s.profile].proteines}.`)));
+      h('p', { class: 'muted small' }, `${PROFILES[s.profile].depart} Protéines : ${PROFILES[s.profile].proteines}.`),
+      sadhanaLink()));
   };
   draw();
 }

@@ -1,7 +1,7 @@
 import { h, buzz } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { silhouette } from '../ui/silhouette.js';
-import { pose, header, moveRow, profileToggle, todayFeel } from '../ui/common.js';
+import { pose, header, moveRow, profileToggle, sadhanaLink, todayFeel } from '../ui/common.js';
 import { get, person, update } from '../core/state.js';
 import * as E from '../core/engine.js';
 import { PLAN_TEXT, FEELS } from '../data/plans.js';
@@ -41,8 +41,8 @@ export default function guide(root) {
       section('Le lendemain', list(PLAN_TEXT.lendemain)),
       section('En option : ' + SADHANA.name, h('p', {}, `${SADHANA.duration} la première semaine. ${SADHANA.quoi}`), h('p', {}, SADHANA.dos),
         pose('kundalini', 'Position assise, mains jointes'),
+        sadhanaLink(),
         h('div', { class: 'row wrap' },
-          h('a', { class: 'btn', href: SADHANA.url, target: '_blank', rel: 'noopener', html: icon('external') + '<span>Ouvrir Sadhana</span>' }),
           h('button', { type: 'button', class: 'btn', disabled: didK, onclick: () => { buzz(); update((st, me) => { me.extras.unshift({ id: 'k' + Date.now(), kind: 'kundalini', startedAt: Date.now(), durationSec: 1200 }); }); draw(); } }, didK ? 'Fait aujourd’hui' : 'Marquer fait'))),
       h('aside', { class: 'warning', html: icon('shield') }, h('p', {}, h('strong', {}, 'Précaution. '), RED_FLAG))));
   };

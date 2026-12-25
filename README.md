@@ -1,4 +1,4 @@
-# Pilier — v2.2.1
+# Pilier — v2.2.2
 
 Séances d'haltères pour deux gabarits (Homme 5'10" · 160 lb, Fille 5'3" · 100 lb), dos protégé. PWA installable, hors ligne.
 
@@ -7,6 +7,8 @@ Séances d'haltères pour deux gabarits (Homme 5'10" · 160 lb, Fille 5'3" · 10
 - v1.0 figée : https://passcool17.github.io/pilier-v100/ (dépôt passcool17/pilier-v100)
 
 ## État
+
+v2.2.2 (25 déc. 2026) : lien « Kundalini · Sadhana » (https://passcool17.github.io/sadhana/) sur l’Accueil, dans le Guide et dans Réglages. L’ancien lien du Guide vers la version grok.me est remplacé.
 
 v2.2.1 (25 déc. 2026) : la séance guidée compte 1 ou 2 haltères selon le mouvement (affiché sur chaque carte, avec « Voir le calcul du total » à la fin et dans Progrès). Les anciennes séances sont recalculées avec la même formule. Réglages a « Effacer l’historique » (profil choisi, avec confirmation et Annuler). Tiroir bonus : le choix 1 / 2 haltères est visible dès l’ouverture, aussi sur ordinateur.
 
@@ -43,6 +45,7 @@ HTML/CSS/JS sans construction : `js/data` (contenu), `js/core` (logique), `js/ui
 ```
 npm test                              # logique
 cd /workspace/apps && python3 -m http.server 8766
+node tests/v222.mjs                   # v2.2.2 : lien Sadhana (accueil, guide, réglages), clair et sombre, axe, hors ligne
 node tests/v221.mjs                   # v2.2.1 : 1 ou 2 haltères, anciens totaux, Effacer l’historique, tiroir bonus sur ordinateur
 node tests/v220.mjs                   # exercices bonus : deux entrées, total, modifier, supprimer, sauvegarde, axe, hors ligne
 node tests/v211.mjs                   # v2.1.1 : dessins sur chaque carte, pause, maintien en paysage, axe, hors ligne
@@ -72,4 +75,4 @@ Le total n’est pas enregistré : il est recalculé à partir des séries, donc
 
 ## Prochaines étapes
 
-Contrôle par Testeur QA de la v2.2.1, puis essai de Pascal sur son S20 FE (toucher « Mettre à jour » à l’ouverture).
+Contrôle par Testeur QA de la v2.2.2, puis essai de Pascal sur son S20 FE (toucher « Mettre à jour » à l’ouverture).

@@ -2,7 +2,7 @@
 import { h, buzz } from './dom.js';
 import { icon } from './icons.js';
 import { openSheet } from './sheet.js';
-import { IMAGES, ZONES } from '../data/exercises.js';
+import { IMAGES, ZONES, SADHANA } from '../data/exercises.js';
 import { get, update } from '../core/state.js';
 import { dayKey, sessionBreakdown } from '../core/engine.js';
 import { FEELS } from '../data/plans.js';
@@ -106,3 +106,9 @@ export function volumeDetail(session) {
   return rows.length ? h('details', { class: 'volume-detail' }, h('summary', {}, 'Voir le calcul du total'),
     h('ul', {}, rows.map((r) => h('li', {}, h('span', {}, h('strong', {}, r.name), h('small', {}, r.label)), h('b', {}, `${r.volume.toLocaleString('fr-CA')} lb`))))) : null;
 }
+
+/** Lien vers l’autre app de Pascal : Sadhana (kundalini). */
+export const sadhanaLink = () => h('a', { class: 'app-link', href: SADHANA.url, target: '_blank', rel: 'noopener', 'data-testid': 'sadhana-link' },
+  h('span', { class: 'app-ico', html: icon('waves') }),
+  h('span', { class: 'grow' }, h('strong', {}, 'Kundalini · Sadhana'), h('small', {}, '5 kriyas et programme de 30 jours')),
+  h('span', { class: 'app-out', html: icon('external') }));

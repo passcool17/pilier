@@ -196,5 +196,5 @@ export const ROWER = {
   pourquoi: 'Un bloc court et continu vaut mieux qu’une heure avec des pauses.',
   conseils: ['Au retour : les bras, puis les hanches, puis les jambes.', 'Si tu dois t’arrêter, baisse le niveau au lieu de faire plus de pauses.', 'Les calories de la console sont gonflées : ignore-les.', 'Ton ancienne façon (51 min, 2000 coups, niveau 13) était trop dure pour le dos.'],
 };
-export const SADHANA = { id: 'kundalini', name: 'Sadhana (Kundalini)', url: 'https://rocket-wolf-cherry-lion.grok.me', art: 'kundalini', duration: '18 à 25 min', quoi: 'Colonne, ventre et respiration. Matin ou jour de repos.', dos: 'Pas de séance intense le même jour que « Pencher les hanches ».' };
+export const SADHANA = { id: 'kundalini', name: 'Sadhana (Kundalini)', url: 'https://passcool17.github.io/sadhana/', art: 'kundalini', duration: '18 à 25 min', quoi: 'Colonne, ventre et respiration. Matin ou jour de repos.', dos: 'Pas de séance intense le même jour que « Pencher les hanches ».' };
 export const RED_FLAG = 'Pilier n’est pas un avis médical. Douleur qui descend dans la jambe, engourdissement, faiblesse, fièvre ou perte de contrôle de la vessie : consulte un professionnel sans attendre.';
