@@ -6,7 +6,7 @@
 @font-face { font-family: Fraunces; src: url(../fonts/fraunces-latin-ext.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F; }
 :root {
   color-scheme: light;
-  --bg: #f1ece3; --surface: #fbf7ef; --surface-2: #e8e0d1; --plate: #eee4cd; --plate-filter: none;
+  --bg: #f1ece3; --surface: #fbf7ef; --surface-2: #e8e0d1; --plate: #eae2d3; --figure-filter: brightness(0) opacity(.86); --figure-on-sage: brightness(0) invert(1) opacity(.92);
   --ink: #202a25; --muted: #4f5b54; --line: #d5cbb8; --line-strong: #857d6c;
   --sage: #2f4a40; --on-sage: #f7f2e8; --sage-soft: #dae3da; --brand-ink: #2f4a40;
   --clay: #8d4225; --clay-soft: #f2ded0; --wood: #d8c9a8; --wood-line: #8a7a5c;
@@ -19,7 +19,7 @@
 }
 :root[data-theme='dark'] { color-scheme: dark; }
 :root[data-theme='dark'] {
-  --bg: #1b2420; --surface: #26312c; --surface-2: #33403a; --plate: #dbd2bc; --plate-filter: brightness(.92);
+  --bg: #1b2420; --surface: #26312c; --surface-2: #33403a; --plate: #202a25; --figure-filter: brightness(0) invert(1) sepia(.2) opacity(.92); --figure-on-sage: brightness(0) opacity(.86);
   --ink: #efeadd; --muted: #bcc6bd; --line: #44524b; --line-strong: #8a998f;
   --sage: #a9cdb8; --on-sage: #16211c; --sage-soft: #314a3e; --brand-ink: #b9d8c6;
   --clay: #f0ab8b; --clay-soft: #4a3127; --wood: #6c6450; --wood-line: #b7a985;
@@ -28,7 +28,7 @@
 @media (prefers-color-scheme: dark) {
   :root[data-theme='auto'], :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #1b2420; --surface: #26312c; --surface-2: #33403a; --plate: #dbd2bc; --plate-filter: brightness(.92);
+    --bg: #1b2420; --surface: #26312c; --surface-2: #33403a; --plate: #202a25; --figure-filter: brightness(0) invert(1) sepia(.2) opacity(.92); --figure-on-sage: brightness(0) opacity(.86);
     --ink: #efeadd; --muted: #bcc6bd; --line: #44524b; --line-strong: #8a998f;
     --sage: #a9cdb8; --on-sage: #16211c; --sage-soft: #314a3e; --brand-ink: #b9d8c6;
     --clay: #f0ab8b; --clay-soft: #4a3127; --wood: #6c6450; --wood-line: #b7a985;

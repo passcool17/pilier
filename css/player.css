@@ -68,9 +68,9 @@
   .player-top { padding-top: 4px; padding-bottom: 4px; }
   .player-text { gap: var(--s2); }
   .why-btn { min-height: 48px; margin-bottom: -8px; }
-  .player-foot:has(.timer):has(.feedback) { flex-direction: row; align-items: center; }
-  .player-foot:has(.timer):has(.feedback) .feedback { flex: 1; }
-  .player-foot:has(.timer):has(.feedback) .timer .btn { display: none; }
-  .player-foot:has(.timer):has(.feedback) .timer .btn { display: inline-flex; min-width: 0; }
-  .player-foot:has(.timer):has(.feedback) .timer .ring { display: none; }
+  /* Maintien : minuteur et bouton sur une ligne, les trois réponses dessous sur toute la largeur. */
+  .player-foot:has(.timer):has(.feedback) .timer { gap: var(--s3); }
+  .player-foot:has(.timer):has(.feedback) .timer .ring.big { width: 56px; height: 48px; aspect-ratio: auto; }
+  .player-foot:has(.timer):has(.feedback) .ring.big b { font-size: 15px; }
+  .player-foot:has(.timer):has(.feedback) .timer .btn { min-height: 48px; }
 }

@@ -131,8 +131,8 @@ test('Contenu : chaque mouvement a ses textes, ses images et ses voix ; aucun ja
     assert.ok(IMAGES[m.art], m.name);
     assert.ok(m.zones.length, m.name);
   }
-  const used = new Set(Object.values(IMAGES).flatMap((i) => [i.a, i.b]).filter(Boolean));
-  assert.equal(used.size, 26);
+  const used = new Set(Object.values(IMAGES).flatMap((i) => i.parts.flatMap((p) => [...p.frames, p.still])));
+  assert.equal(used.size, 85);
   for (const f of used) assert.ok(fs.existsSync(new URL(f, root)), f);
   const clips = [...Object.values(LIFTS).flatMap((l) => Object.values(l.voice)), ...MORNING.map((m) => m.clip), SHOWER.clip];
   for (const c of clips) assert.ok(fs.existsSync(new URL(`audio/${c}.mp3`, root)), c);
@@ -148,7 +148,10 @@ test('Cache hors ligne : tout ce qui est listé existe', () => {
   const list = (name) => JSON.parse(sw.match(new RegExp(`const ${name} = (\\[[\\s\\S]*?\\]);`))[1]);
   for (const f of [...list('SHELL'), ...list('AUDIO')]) assert.ok(fs.existsSync(new URL(f === './' ? 'index.html' : f, root)), f);
   assert.equal(list('AUDIO').length, 68);
-  assert.equal(list('SHELL').filter((f) => f.startsWith('exercises/')).length, 26);
+  // Chaque dessin du dossier est précaché, et chaque dessin utilisé existe dans la liste.
+  const drawn = fs.readdirSync(new URL('exercises/svg/', root)).map((f) => 'exercises/svg/' + f).sort();
+  assert.deepEqual(list('SHELL').filter((f) => f.startsWith('exercises/')).sort(), drawn);
+  for (const p of Object.values(IMAGES).flatMap((i) => i.parts)) for (const f of [...p.frames, p.still]) assert.ok(drawn.includes(f), f);
 });
 
 test('Annuler après un saut : retour à la carte du mouvement sauté', () => {

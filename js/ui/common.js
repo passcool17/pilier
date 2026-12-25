@@ -8,26 +8,54 @@ import { dayKey } from '../core/engine.js';
 import { FEELS } from '../data/plans.js';
 import { PROFILES } from '../data/profiles.js';
 
-/** Images départ / arrivée qui alternent doucement ; un toucher fige l’une ou l’autre. */
+// Dessins animés : les images sont superposées, une seule visible ; une horloge commune avance d’une image.
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+let wantsPause = null; // choix de la personne, gardé d’une carte à l’autre
+setInterval(() => { if (!document.hidden) for (const el of document.querySelectorAll('.pose[data-anim]')) el.step(); }, 900);
+
 export function pose(art, name, { controls = true, eager = false } = {}) {
-  const set = IMAGES[art] ?? IMAGES.stand;
-  const img = (src, cls, alt) => h('img', { src, class: cls, alt, width: '600', height: '800', loading: eager ? 'eager' : 'lazy', decoding: 'async' });
-  const box = h('div', { class: 'pose' + (set.b ? ' duo' : '') + (art === 'bridge' ? ' wide' : '') },
-    img(set.a, 'a', set.b ? `${name}, ${set.labels[0].toLowerCase()}` : name),
-    set.b ? img(set.b, 'b', `${name}, ${set.labels[1].toLowerCase()}`) : null);
-  if (set.b && controls) {
-    const buttons = set.labels.map((label, i) => h('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', onclick: () => {
-      const key = i ? 'b' : 'a';
-      const already = box.dataset.show === key;
-      if (already) delete box.dataset.show; else box.dataset.show = key;
-      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(!already && j === i)));
-      buzz();
-    } }, label));
-    box.append(h('div', { class: 'pose-tags' }, buttons));
+  const parts = (IMAGES[art] ?? IMAGES.walk).parts;
+  const imgs = parts.map((p) => p.frames.map((src) => h('img', { src, alt: '', width: '640', height: '480', loading: eager ? 'eager' : 'lazy', decoding: 'async' })));
+  const stage = h('div', { class: 'stage', role: 'img', 'aria-label': `Dessin : ${name}` }, imgs);
+  const box = h('div', { class: 'pose' }, stage);
+  const loops = parts.map((p) => [...p.frames.keys(), ...[...p.frames.keys()].slice(1, -1).reverse()]);
+  const moving = parts.length > 1 || parts[0].frames.length > 1;
+  let current = 0, tick = 0, locked = false, paused = !controls || (wantsPause ?? calm());
+  const stillIndex = (i) => Math.max(0, parts[i].frames.indexOf(parts[i].still));
+  const dots = h('div', { class: 'pose-dots', 'aria-hidden': 'true' });
+  let chips = [];
+  function paint(frame) {
+    imgs.forEach((list, i) => list.forEach((img, j) => img.classList.toggle('on', i === current && j === frame)));
+    const n = parts[current].frames.length;
+    dots.replaceChildren(...(n > 1 ? Array.from({ length: n }, (_, j) => h('i', { class: j === frame ? 'on' : '' })) : []));
+    chips.forEach((c, i) => c.setAttribute('aria-pressed', String(i === current)));
   }
+  box.step = () => {
+    tick += 1;
+    // Plusieurs parties (hanches, bras, dos) : deux tours chacune, sauf si on en a choisi une.
+    const length = Math.max(loops[current].length, 2);
+    if (!locked && parts.length > 1 && tick >= length * 2) { current = (current + 1) % parts.length; tick = 0; }
+    paint(loops[current][tick % loops[current].length]);
+  };
+  const setPaused = (value) => { paused = value; box.toggleAttribute('data-anim', !paused && moving); };
+  setPaused(paused);
+  if (parts.length > 1 && controls) {
+    chips = parts.map((p, i) => h('button', { type: 'button', class: 'chip', onclick: () => { buzz(); current = i; tick = 0; locked = true; paint(paused ? stillIndex(i) : 0); } }, p.label));
+    box.classList.add('parts');
+    box.append(h('div', { class: 'pose-tags', role: 'group', 'aria-label': 'Choisir le mouvement montré' }, chips));
+  }
+  if (controls && moving) {
+    const toggle = h('button', { type: 'button', class: 'pose-play' });
+    const draw = () => { toggle.innerHTML = icon(paused ? 'play' : 'pause'); toggle.setAttribute('aria-label', paused ? 'Animer le dessin' : 'Arrêter le dessin'); };
+    toggle.addEventListener('click', () => { buzz(); wantsPause = !paused; setPaused(wantsPause); if (paused) paint(stillIndex(current)); else tick = loops[current].indexOf(stillIndex(current)); draw(); });
+    draw();
+    box.append(toggle);
+  }
+  box.append(dots);
+  paint(paused ? stillIndex(0) : 0);
   return box;
 }
-export const thumb = (art) => h('img', { class: 'thumb', src: (IMAGES[art] ?? IMAGES.stand).a, alt: '', width: '60', height: '80', loading: 'lazy', decoding: 'async' });
+export const thumb = (art) => h('img', { class: 'thumb', src: (IMAGES[art] ?? IMAGES.walk).parts[0].still, alt: '', width: '72', height: '54', loading: 'lazy', decoding: 'async' });
 
 export const rules = (m) => h('dl', { class: 'rules' },
   h('div', {}, h('dt', { html: icon('check') + '<span>Quoi faire</span>' }), h('dd', {}, m.quoi)),
