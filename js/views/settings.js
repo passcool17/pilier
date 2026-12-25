@@ -64,9 +64,9 @@ export function settingsSheet(onClose) {
       })),
       h('fieldset', {}, h('legend', {}, 'Sauvegarde'), backupControls(draw)),
       h('section', { class: 'about', 'aria-label': 'À propos des dessins' },
-        h('p', { class: 'small' }, 'Pilier 2.1.0. Dessins : ',
+        h('p', { class: 'small' }, 'Pilier 2.1.1. Dessins : ',
           h('a', { href: 'https://github.com/bryllim/workout-guide', target: '_blank', rel: 'noopener' }, 'Workout Guide'),
-          ' (Everkinetic et Bryl Lim), recadrés et complétés pour Pilier, licence ',
+          ' (Everkinetic et Bryl Lim), recadrés, adaptés et complétés pour Pilier, licence ',
           h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener' }, 'CC BY-SA 4.0'), '.')),
       h('button', { type: 'button', class: 'btn danger', onclick: () => {
         if (!confirm('Effacer toutes les données de la nouvelle version (les deux profils) ? L’ancienne sauvegarde v1 reste dans le téléphone.')) return;

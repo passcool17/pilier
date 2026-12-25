@@ -1,6 +1,6 @@
 // Pilier hors ligne. Une version = un cache ; la nouvelle attend le bouton « Mettre à jour ».
-const CACHE = 'pilier-v2.1.0';
-const AUDIO_CACHE = 'pilier-v2.1.0-audio';
+const CACHE = 'pilier-v2.1.1';
+const AUDIO_CACHE = 'pilier-v2.1.1-audio';
 const SHELL = [
  "./",
  "index.html",
@@ -11,6 +11,7 @@ const SHELL = [
  "css/player.css",
  "css/silhouette.css",
  "css/tokens.css",
+ "exercises/svg/LICENSE.md",
  "exercises/svg/arm-circles-1.svg",
  "exercises/svg/arm-circles-2.svg",
  "exercises/svg/arm-circles-3.svg",
@@ -70,7 +71,6 @@ const SHELL = [
  "exercises/svg/push-up-3.svg",
  "exercises/svg/quad-stretch-1.svg",
  "exercises/svg/quad-stretch-2.svg",
- "exercises/svg/quad-stretch-3.svg",
  "exercises/svg/reverse-lunge-1.svg",
  "exercises/svg/reverse-lunge-2.svg",
  "exercises/svg/reverse-lunge-3.svg",
@@ -90,13 +90,14 @@ const SHELL = [
  "exercises/svg/shower-foot-1.svg",
  "exercises/svg/shower-foot-2.svg",
  "exercises/svg/shower-foot-3.svg",
+ "exercises/svg/upper-back-1.svg",
+ "exercises/svg/upper-back-2.svg",
+ "exercises/svg/upper-back-3.svg",
  "exercises/svg/walk-1.svg",
- "exercises/svg/walk-2.svg",
  "exercises/svg/walk-3.svg",
  "exercises/svg/wall-push-up-1.svg",
  "exercises/svg/wall-push-up-2.svg",
  "exercises/svg/wall-push-up-3.svg",
- "exercises/svg/LICENSE.md",
  "fonts/figtree-latin-ext.woff2",
  "fonts/figtree-latin.woff2",
  "fonts/fraunces-italic-latin.woff2",

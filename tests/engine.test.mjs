@@ -132,7 +132,7 @@ test('Contenu : chaque mouvement a ses textes, ses images et ses voix ; aucun ja
     assert.ok(m.zones.length, m.name);
   }
   const used = new Set(Object.values(IMAGES).flatMap((i) => i.parts.flatMap((p) => [...p.frames, p.still])));
-  assert.equal(used.size, 85);
+  assert.equal(used.size, 86);
   for (const f of used) assert.ok(fs.existsSync(new URL(f, root)), f);
   const clips = [...Object.values(LIFTS).flatMap((l) => Object.values(l.voice)), ...MORNING.map((m) => m.clip), SHOWER.clip];
   for (const c of clips) assert.ok(fs.existsSync(new URL(`audio/${c}.mp3`, root)), c);

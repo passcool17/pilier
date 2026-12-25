@@ -4,7 +4,7 @@ import { JARGON } from './jargon.mjs';
 import { audit, underNav } from './p3.mjs';
 const { chromium } = await import(process.env.PLAYWRIGHT ?? '/workspace/pilier-work/node_modules/playwright-core/index.mjs');
 const BASE = process.env.BASE ?? 'http://127.0.0.1:8766/pilier/';
-const SHOTS = process.env.SHOTS ?? '/workspace/qa/pilier/v2.1.0/e2e';
+const SHOTS = process.env.SHOTS ?? '/workspace/qa/pilier/v2.1.1/e2e';
 fs.mkdirSync(SHOTS, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });
 let pass = 0; const fails = [], errors = [], netfail = [], overflow = [], a11y = [];
@@ -215,17 +215,17 @@ await page.goto(BASE + 'journal/'); await page.waitForURL(/#\/progres/); ok(true
 // Hors ligne
 await page.goto(BASE);
 await page.evaluate(() => navigator.serviceWorker.ready);
-for (let i = 0; i < 40; i++) { if (await page.evaluate(async () => (await (await caches.open('pilier-v2.1.0-audio')).keys()).length) === 68) break; await page.waitForTimeout(500); }
+for (let i = 0; i < 40; i++) { if (await page.evaluate(async () => (await (await caches.open('pilier-v2.1.1-audio')).keys()).length) === 68) break; await page.waitForTimeout(500); }
 const keys = await page.evaluate(() => caches.keys());
-ok(keys.includes('pilier-v2.1.0') && await page.evaluate(() => !!navigator.serviceWorker.controller), 'service worker pilier-v2.1.0 actif');
-ok(await page.evaluate(async () => (await (await caches.open('pilier-v2.1.0-audio')).keys()).length) === 68, '68 voix en cache');
+ok(keys.includes('pilier-v2.1.1') && await page.evaluate(() => !!navigator.serviceWorker.controller), 'service worker pilier-v2.1.1 actif');
+ok(await page.evaluate(async () => (await (await caches.open('pilier-v2.1.1-audio')).keys()).length) === 68, '68 voix en cache');
 const manifest = await page.evaluate(async () => (await fetch('manifest.webmanifest')).json());
 ok(manifest.display === 'standalone' && manifest.icons.length === 3, 'manifest');
 await ctx.setOffline(true);
 await page.reload(); await page.locator('h1').waitFor();
 ok(await page.locator('.silhouette').count() === 1, 'rechargement hors ligne');
 const images = await page.evaluate(async () => { const { IMAGES } = await import('./js/data/exercises.js'); const all = [...new Set(Object.values(IMAGES).flatMap((i) => i.parts.flatMap((p) => p.frames)))]; const res = await Promise.all(all.map((src) => new Promise((done) => { const i = new Image(); i.onload = () => done(i.naturalWidth > 0); i.onerror = () => done(false); i.src = src; }))); return { total: all.length, good: res.filter(Boolean).length }; });
-ok(images.total === 85 && images.good === 85, `images hors ligne ${images.good}/${images.total}`);
+ok(images.total === 86 && images.good === 86, `images hors ligne ${images.good}/${images.total}`);
 await page.goto(BASE + '#/seance'); await page.locator('h1').waitFor();
 const ranged = await page.evaluate(async () => { const r = await fetch('audio/rest.mp3', { headers: { Range: 'bytes=0-99' } }); return [r.status, (await r.arrayBuffer()).byteLength]; });
 ok(ranged[0] === 206 && ranged[1] === 100, 'voix hors ligne (Range) ' + ranged);

@@ -4,12 +4,12 @@
 const part = (name, seq, still = seq[0], label = null) => ({ label, frames: seq.map((n) => `exercises/svg/${name}-${n}.svg`), still: `exercises/svg/${name}-${still}.svg` });
 const art = (...args) => ({ parts: [part(...args)] });
 export const IMAGES = {
-  rise: art('rise', [1, 2, 3], 2), walk: art('walk', [1, 2, 3]), march: art('march', [1, 3]),
+  rise: art('rise', [1, 2, 3], 2), walk: art('walk', [1, 3]), march: art('march', [1, 3]),
   catcow: art('cat-cow', [1, 2, 3]), 'bridge-bw': art('glute-bridge', [3, 2, 1], 1), birddog: art('bird-dog', [1, 2, 3]),
   'half-kneeling': art('half-kneeling', [1, 2, 3]), shower: art('shower-foot', [1, 2, 3], 3),
   mobility: { parts: [part('hip-circles', [1, 2, 3], 1, 'Hanches'), part('arm-circles', [1, 2, 3], 1, 'Bras'), part('cat-cow', [1, 2, 3], 1, 'Dos')] },
   'bw-squat': art('bodyweight-squat', [3, 2, 1], 1), 'wall-push': art('wall-push-up', [1, 2, 3], 2), hinge: art('hinge', [1, 2, 3], 3),
-  quads: art('quad-stretch', [3, 2, 1], 1), hams: art('ham-step', [1, 2, 3], 2), 'back-reach': art('bodyweight-squat', [3]),
+  quads: art('quad-stretch', [2, 1], 1), hams: art('ham-step', [1, 2, 3], 2), 'back-reach': art('upper-back', [1, 2, 3], 3),
   shoulders: { parts: [part('cross-body', [3, 1], 1, 'Devant'), part('overhead-triceps', [1], 1, 'Derrière')] },
   doorway: art('doorway-chest', [3, 2, 1], 1), figure4: art('figure-four', [1, 2, 3], 3),
   goblet: art('goblet-squat', [3, 2, 1], 1), row: art('one-arm-row', [3, 2, 1], 1), rdl: art('romanian-deadlift', [3, 2, 1], 1),
@@ -83,9 +83,9 @@ export const LIFTS = {
     voice: { n: 'n-goblet', c: 'c-goblet', w: 'w-goblet', r: 'r-10-15' } },
   row: { id: 'row', name: 'Tirer un haltère, un bras', short: 'Tirage', art: 'row', zones: ['haut-dos', 'poitrine-bras'], region: 'upper', repsMin: 10, repsMax: 10, rounds: 3, perSide: true,
     quoi: 'Une main sur une chaise ou un banc, tire l’haltère vers ta hanche.',
-    dos: 'Garde la main sur la chaise et ne tourne pas le tronc.',
+    dos: 'Garde la main en appui et ne tourne pas le tronc.',
     pourquoi: 'Redresse le haut du dos que la chaise arrondit.',
-    setup: 'Chaise ou banc solide devant toi, une main dessus. Le genou du même côté peut s’y poser.',
+    setup: 'Chaise ou banc solide devant toi, une main dessus. Les deux pieds restent au sol.',
     steps: ['Dos plat, regarde le sol un peu devant.', 'Tire le coude le long du corps.', 'Attends 2 secondes, redescends, puis change de côté.'],
     voice: { n: 'n-row', c: 'c-row', w: 'w-row', r: 'r-10' } },
   rdl: { id: 'rdl', name: 'Pencher les hanches', short: 'Hanches', art: 'rdl', zones: ['jambes', 'lombaires'], region: 'lower', repsMin: 8, repsMax: 12, rounds: 3,
@@ -145,7 +145,7 @@ export const WARMUPS = [
   { id: 'mobility', name: 'Réveiller les articulations', art: 'mobility', zones: ['haut-dos', 'lombaires'], seconds: 90, quoi: '8 cercles de hanches, 8 cercles de bras, puis dos rond et creux 8 fois.', dos: 'Mouvements lents, sans forcer.', pourquoi: 'Prépare hanches, épaules et dos aux haltères.' },
   { id: 'bw-squat', name: 'Petits squats sans poids', art: 'bw-squat', zones: ['jambes'], pour: ['goblet'], quoi: '8 fois, comme pour t’asseoir, pas plus bas.', dos: 'Dos plat, poitrine haute.', pourquoi: 'Répète le squat à vide.' },
   { id: 'wall-push', name: 'Pompes au mur', art: 'wall-push', zones: ['poitrine-bras', 'haut-dos'], pour: ['row', 'press', 'floor'], quoi: '10 pompes mains au mur, puis serre les omoplates 10 fois.', dos: 'Corps droit de la tête aux pieds.', pourquoi: 'Réveille les bras et le haut du dos.' },
-  { id: 'hinge', name: 'Pencher sans poids', art: 'hinge', zones: ['jambes', 'lombaires'], pour: ['rdl'], quoi: 'Mains sur les hanches, recule les fesses, puis redresse-toi. 8 fois.', dos: 'Dos plat : arrête quand l’arrière des cuisses tire.', pourquoi: 'Le corps apprend à garder le dos droit avant de charger.' },
+  { id: 'hinge', name: 'Pencher sans poids', art: 'hinge', zones: ['jambes', 'lombaires'], pour: ['rdl'], quoi: 'Mains sur les cuisses, recule les fesses, puis redresse-toi. 8 fois.', dos: 'Dos plat : arrête quand l’arrière des cuisses tire.', pourquoi: 'Le corps apprend à garder le dos droit avant de charger.' },
   { id: 'bridge-act', name: 'Pont sans poids', art: 'bridge-bw', zones: ['jambes'], pour: ['bridge'], quoi: 'Monte le bassin 10 fois, 2 secondes en haut.', dos: 'Les fesses poussent, pas le dos.', pourquoi: 'Réveille les fesses avant de les charger.' },
   { id: 'knight-w', name: 'Hanche ouverte en bougeant', art: 'half-kneeling', zones: ['jambes'], pour: ['lunge'], seconds: 60, quoi: 'Un genou au sol, avance et recule doucement le bassin. 30 s par côté.', dos: 'Haut du corps droit.', pourquoi: 'Ouvre la hanche avant les grands pas.' },
 ];

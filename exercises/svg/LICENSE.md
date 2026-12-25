@@ -11,7 +11,6 @@ Changements : cadrage recentré en 4:3, couleur choisie par le thème ; sur over
 - glute-bridge-* : glute-bridge (images 1, 2, 3)
 - half-kneeling-* : kneeling-hip-flexor-stretch (images 1, 2, 3)
 - goblet-squat-* : goblet-squat (images 1, 2, 3)
-- one-arm-row-* : one-arm-dumbbell-row (images 1, 2, 3)
 - romanian-deadlift-* : dumbbell-romanian-deadlift (images 1, 2, 3)
 - seated-press-* : seated-dumbbell-press (images 1, 2, 3)
 - reverse-lunge-* : reverse-lunge (images 1, 2, 3)
@@ -24,12 +23,16 @@ Changements : cadrage recentré en 4:3, couleur choisie par le thème ; sur over
 - wall-push-up-* : wall-push-up (images 1, 2, 3)
 - arm-circles-* : arm-circles (images 1, 2, 3)
 - march-* : high-knees (images 1, 3)
-- quad-stretch-* : standing-quad-stretch (images 1, 2, 3)
 - doorway-chest-* : doorway-chest-stretch (images 1, 2, 3)
 - cross-body-* : cross-body-shoulder-stretch (images 1, 3)
 - overhead-triceps-* : overhead-tricep-extension (images 1)
 
-## Dessinés pour Pilier, dans le même style (même licence)
+## Adaptés d’un dessin Workout Guide (même licence)
+- quad-stretch-* : standing-quad-stretch, avec une chaise ajoutée sous la main
+- one-arm-row-* : one-arm-dumbbell-row, les deux pieds au sol (sans genou sur le banc)
+- upper-back-* : plate-front-raise, sans disque, mains jointes et haut du dos arrondi
+
+## Composés pour Pilier à partir de parties de dessins Workout Guide, avec accessoires ajoutés (même licence)
 - rise-*
 - walk-*
 - hip-circles-*
