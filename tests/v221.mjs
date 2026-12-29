@@ -153,13 +153,13 @@ for (const [w, h] of [[1280, 800], [1024, 768], [1440, 900], [412, 915], [915, 4
 {
   const { ctx, page } = await open({ width: 412, height: 915 });
   await page.goto(BASE); await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.waitForFunction(async () => (await caches.keys()).includes('pilier-v2.2.2'));
+  await page.waitForFunction(async () => (await caches.keys()).includes('pilier-v2.3.0'));
   await page.reload(); await page.locator('h1').waitFor();
   await ctx.setOffline(true);
   await page.reload(); await page.locator('h1').waitFor();
   await btn(page, 'Réglages').click();
   await page.getByTestId('erase-history').waitFor();
-  ok((await plain(page.locator('dialog .about'))).includes('Pilier 2.2.2'), 'hors ligne : version');
+  ok((await plain(page.locator('dialog .about'))).includes('Pilier 2.3.0'), 'hors ligne : version');
   notes.caches = await page.evaluate(() => caches.keys());
   await ctx.close();
 }

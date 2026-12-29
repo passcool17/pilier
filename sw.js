@@ -1,7 +1,8 @@
 // Pilier hors ligne. Une version = un cache ; la nouvelle attend le bouton « Mettre à jour ».
-// Révision b : les tiroirs (Réglages…) restent collés au bas de l’écran.
-const CACHE = 'pilier-v2.2.2';
-const AUDIO_CACHE = 'pilier-v2.2.2-audio';
+// v2.3.0 : démos 3D. Les fichiers 3D ne sont gardés qu’une fois ouverts (cache à part).
+const CACHE = 'pilier-v2.3.0';
+const AUDIO_CACHE = 'pilier-v2.3.0-audio';
+const DEMO_CACHE = 'pilier-v2.3.0-demo3d';
 const SHELL = [
  "./",
  "index.html",
@@ -10,6 +11,7 @@ const SHELL = [
  "css/base.css",
  "css/components.css",
  "css/player.css",
+ "css/demo3d.css",
  "css/silhouette.css",
  "css/tokens.css",
  "exercises/svg/LICENSE.md",
@@ -123,10 +125,13 @@ const SHELL = [
  "js/core/timer.js",
  "js/core/voice.js",
  "js/data/exercises.js",
+ "js/data/demos-3d.js",
+ "js/demo3d/viewer.js",
  "js/data/plans.js",
  "js/data/profiles.js",
  "js/ui/common.js",
  "js/ui/confirm.js",
+ "js/ui/demo3d.js",
  "js/ui/dom.js",
  "js/ui/icons.js",
  "js/ui/sheet.js",
@@ -163,7 +168,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => isMine(k) && k !== CACHE && k !== AUDIO_CACHE).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => isMine(k) && k !== CACHE && k !== AUDIO_CACHE && k !== DEMO_CACHE).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -202,6 +207,14 @@ self.addEventListener('fetch', (e) => {
         hit = full;
       }
       return ranged(request, hit);
+    }
+    if (url.pathname.includes('/demo3d/')) {
+      const demos = await caches.open(DEMO_CACHE);
+      const kept = await demos.match(url.pathname);
+      if (kept) return kept;
+      const full = await fetch(url.pathname);
+      if (full.status === 200) await demos.put(url.pathname, full.clone()).catch(() => {});
+      return full;
     }
     const cache = await caches.open(CACHE);
     const hit = await cache.match(request, { ignoreSearch: true });

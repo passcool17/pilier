@@ -146,7 +146,7 @@ export function morning(root) {
       back: i > 0 ? () => set(i - 1) : null, backLabel: 'Geste précédent',
       title: m.name,
       banner: i === 0 && feel !== 'ok' ? FEELS[feel].morning : feel === 'hurt' && !shower ? FEELS.hurt.morning : null,
-      media: pose(m.art, m.name, { eager: true }),
+      media: pose(m.art, m.name, { eager: true, move: shower ? null : m }),
       body: shower ? [p.cardRules({ ...m, note: m.tips.join(' ') })] : p.cardRules(m),
       clips: [shower ? m.clip : clip[m.id]], text: `${m.name}. ${m.quoi}`, whyClips: ['w-morning'], whyText: m.pourquoi,
       onPrimary: next, onSkip: shower ? null : () => set(i + 1),
@@ -257,7 +257,7 @@ export function session(root) {
     const warmClip = FEELS[a.feel].warmupClip;
     p.card({
       label: `${warm ? 'Échauffement' : 'Étirement'} ${group.indexOf(step) + 1} sur ${group.length}`, progress: a.index / (list.length - 1), back: a.index > 1 ? prev : null,
-      title: m.name, media: pose(m.art, m.name, { eager: true }),
+      title: m.name, media: pose(m.art, m.name, { eager: true, move: m }),
       banner: step.first && warm && a.feel !== 'ok' ? FEELS[a.feel].line : null,
       body: [p.cardRules(m), abandonLink()],
       clips: step.first ? [warm ? warmClip : 'etirements'] : [], text: `${m.name}. ${m.quoi}`, whyClips: [warm ? 'w-warmup' : 'w-cooldown'], whyText: m.pourquoi,
@@ -335,7 +335,7 @@ export function session(root) {
     const clips = [l.soft ? 'c-plank' : l.voice.n, `serie-${Math.min(3, step.round)}`, l.voice.r, first && !hold && WEIGHTS.includes(planned) ? `kg-${planned}` : '', first && !l.soft ? l.voice.c : ''];
     p.card({
       cls: 'set', label: `Série ${step.round} sur ${l.rounds}${sides}`, progress: a.index / (list.length - 1), back: a.index > 1 ? prev : null,
-      title: l.name, media: pose(l.art, l.name, { eager: true }),
+      title: l.name, media: pose(l.art, l.name, { eager: true, move: l }),
       banner: l.soft ? 'Dos sensible : la planche se fait à quatre pattes pour moins forcer le bas du dos.' : a.feel === 'hurt' && step.exId === 'goblet' ? 'Dos qui fait mal : squat avec un haltère plus léger aujourd’hui.' : step.exId === 'row' && a.feel === 'hurt' && step.round === 1 ? 'Garde bien la main sur la chaise : c’est elle qui protège ton dos.' : null,
       body: [hold ? null : weights, hold ? null : stepper, hold ? null : load, p.cardRules(l),
         h('div', { class: 'row wrap' }, h('button', { type: 'button', class: 'text-btn muted', html: icon('skip') + '<span>Sauter ce mouvement</span>', onclick: skipMove }), abandonLink())],

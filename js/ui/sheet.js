@@ -2,7 +2,7 @@
 import { h, buzz } from './dom.js';
 import { icon } from './icons.js';
 
-export function openSheet(title, content, { onClose } = {}) {
+export function openSheet(title, content, { onClose, onClosing } = {}) {
   const opener = document.activeElement;
   const body = h('div', { class: 'sheet-body' }, content);
   const head = h('header', { class: 'sheet-head' },
@@ -15,6 +15,7 @@ export function openSheet(title, content, { onClose } = {}) {
   function close() {
     if (closed) return;
     closed = true;
+    onClosing?.();
     const done = () => { dlg.close(); dlg.remove(); opener?.focus?.({ preventScroll: true }); onClose?.(); };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
     dlg.classList.add('leaving');
@@ -38,5 +39,5 @@ export function openSheet(title, content, { onClose } = {}) {
   head.addEventListener('pointercancel', release);
   document.body.append(dlg);
   dlg.showModal();
-  return { close, body };
+  return { close, body, dlg, head };
 }

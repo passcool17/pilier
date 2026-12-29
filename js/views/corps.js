@@ -31,7 +31,7 @@ export default function corps(root) {
       };
       refresh();
       const last = person().extras.find((x) => x.kind === ex.id && x.count);
-      return h('section', { class: 'card' }, h('h2', {}, ex.name), pose(ex.art, ex.name), rules(ex),
+      return h('section', { class: 'card' }, h('h2', {}, ex.name), pose(ex.art, ex.name, { move: ex }), rules(ex),
         h('details', {}, h('summary', {}, 'Comment faire'), details(ex)),
         h('ol', { class: 'counter' }, list.map((_, i) => row(i))),
         h('button', { type: 'button', class: 'text-btn', html: icon('plus') + '<span>Ajouter une série</span>', onclick: () => { list.push(0); draw(); } }),

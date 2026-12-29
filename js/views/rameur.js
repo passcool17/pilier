@@ -77,7 +77,7 @@ export default function rameur(root) {
     root.replaceChildren(h('div', { class: 'page' },
       header('Rameur', ROWER.machine),
       profileToggle(draw),
-      h('section', { class: 'card' }, pose('rower', 'Rameur'), rules(ROWER), h('p', { class: 'muted' }, p.rameur)),
+      h('section', { class: 'card' }, pose('rower', 'Rameur', { move: ROWER }), rules(ROWER), h('p', { class: 'muted' }, p.rameur)),
       h('section', { class: 'card' }, h('h2', {}, 'Durée d’un trait'), durations, h('h2', {}, 'Niveau (vise 6 à 8)'), levels, hint, startBtn),
       h('section', { class: 'card' }, h('h2', {}, lastId ? 'Les chiffres de l’écran' : 'Noter l’écran'), h('p', { class: 'muted small' }, 'Recopie ce que la console affiche.'), form()),
       h('section', { class: 'card' }, h('h2', {}, 'Dernières fois'), mine.length

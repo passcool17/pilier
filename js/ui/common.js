@@ -2,6 +2,7 @@
 import { h, buzz } from './dom.js';
 import { icon } from './icons.js';
 import { openSheet } from './sheet.js';
+import { demoButton } from './demo3d.js';
 import { IMAGES, ZONES, SADHANA } from '../data/exercises.js';
 import { get, update } from '../core/state.js';
 import { dayKey, sessionBreakdown } from '../core/engine.js';
@@ -13,7 +14,7 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let wantsPause = null; // choix de la personne, gardé d’une carte à l’autre
 setInterval(() => { if (!document.hidden) for (const el of document.querySelectorAll('.pose[data-anim]')) el.step(); }, 900);
 
-export function pose(art, name, { controls = true, eager = false } = {}) {
+export function pose(art, name, { controls = true, eager = false, move = null } = {}) {
   const parts = (IMAGES[art] ?? IMAGES.walk).parts;
   const imgs = parts.map((p) => p.frames.map((src) => h('img', { src, alt: '', width: '640', height: '480', loading: eager ? 'eager' : 'lazy', decoding: 'async' })));
   const stage = h('div', { class: 'stage', role: 'img', 'aria-label': `Dessin : ${name}` }, imgs);
@@ -51,10 +52,13 @@ export function pose(art, name, { controls = true, eager = false } = {}) {
     draw();
     box.append(toggle);
   }
+  const demo = controls && move ? demo3d(move) : null;
+  if (demo) { box.classList.add('has-demo'); box.append(demo); }
   box.append(dots);
   paint(paused ? stillIndex(0) : 0);
   return box;
 }
+export const demo3d = (m) => demoButton(m, { onError: toast });
 export const thumb = (art) => h('img', { class: 'thumb', src: (IMAGES[art] ?? IMAGES.walk).parts[0].still, alt: '', width: '72', height: '54', loading: 'lazy', decoding: 'async' });
 
 export const rules = (m) => h('dl', { class: 'rules' },
@@ -68,7 +72,7 @@ export const details = (m) => [
   m.note ? h('p', { class: 'muted' }, m.note) : null,
 ];
 export function moveSheet(m) {
-  openSheet(m.name, [pose(m.art, m.name), rules(m), details(m),
+  openSheet(m.name, [pose(m.art, m.name, { move: m }), rules(m), details(m),
     h('p', { class: 'zone-tags' }, (m.zones ?? []).map((z) => h('span', { class: 'tag' }, ZONES[z])))]);
 }
 export const moveRow = (m, sub) => h('li', {}, h('button', { type: 'button', class: 'move-row', onclick: () => moveSheet(m) },

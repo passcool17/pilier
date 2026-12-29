@@ -2,7 +2,7 @@
 import { h, buzz, fmtDay } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { openSheet } from '../ui/sheet.js';
-import { thumb, toast } from '../ui/common.js';
+import { thumb, toast, demo3d } from '../ui/common.js';
 import * as S from '../core/state.js';
 import * as E from '../core/engine.js';
 import { BONUS } from '../data/exercises.js';
@@ -79,7 +79,17 @@ export function bonusSheet({ day = E.dayKey(), id = null, onClose } = {}) {
     name = nameInput.value; nameInput.removeAttribute('aria-invalid'); say('');
     if (!editing && E.lastBonus(S.person(), E.bonusKey(null, name))) { load(); drawFields(); }
   });
+  // Démo 3D de l’exercice choisi, dans l’en-tête : le formulaire garde toute sa place.
+  let demo3dBtn = null;
+  const drawDemo = () => {
+    demo3dBtn?.remove();
+    const chosen = BONUS.find((p) => p.id === preset);
+    demo3dBtn = chosen ? demo3d(chosen) : null;
+    sheet.head.classList.toggle('d3-head', !!demo3dBtn);
+    if (demo3dBtn) sheet.head.insertBefore(demo3dBtn, sheet.head.lastElementChild);
+  };
   const drawPicker = () => {
+    drawDemo();
     const choice = (value, art, text) => h('button', { type: 'button', 'data-preset': value ?? 'autre', 'aria-pressed': String(preset === value), onclick: () => {
       buzz(); preset = value; load(); drawPicker(); drawFields(); say('');
       picker.querySelector(`[data-preset="${value ?? 'autre'}"]`).focus({ preventScroll: true });

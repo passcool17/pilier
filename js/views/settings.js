@@ -69,10 +69,11 @@ export function settingsSheet(onClose) {
       historyBlock(s.profile, me),
       h('fieldset', {}, h('legend', {}, 'Mes autres apps'), sadhanaLink()),
       h('section', { class: 'about', 'aria-label': 'À propos des dessins' },
-        h('p', { class: 'small' }, 'Pilier 2.2.2. Dessins : ',
+        h('p', { class: 'small' }, 'Pilier 2.3.0. Dessins : ',
           h('a', { href: 'https://github.com/bryllim/workout-guide', target: '_blank', rel: 'noopener' }, 'Workout Guide'),
           ' (Everkinetic et Bryl Lim), recadrés, adaptés et complétés pour Pilier, licence ',
-          h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener' }, 'CC BY-SA 4.0'), '.')),
+          h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener' }, 'CC BY-SA 4.0'), '.'),
+        h('p', { class: 'small', 'data-testid': 'about-3d' }, 'Démos 3D : talktofit-3d-exercises, de Mustafa Cihat Aykaş (MIT). Machines : gym3d, de devteamdrew (MIT). Affichage : three.js (MIT). Licences dans le dossier demo3d de l’app.')),
       h('button', { type: 'button', class: 'text-btn muted reset-all', onclick: async () => {
         if (!await confirmDialog({ title: 'Tout effacer ?', lines: ['Historique et réglages des deux profils reviennent à zéro.', 'L’ancienne sauvegarde v1 reste dans le téléphone.'], confirm: 'Tout effacer' })) return;
         erased = null; S.replace(S.blankState()); applyTheme(); draw();

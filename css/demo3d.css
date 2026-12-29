@@ -1,0 +1,41 @@
+/* Démo 3D : bouton sur le dessin et tiroir du lecteur. */
+.demo-btn { min-height: var(--tap); display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--sage); background: var(--sage); color: var(--on-sage); font-weight: 700; font-size: 15px; cursor: pointer; transition: transform .18s var(--spring); }
+.demo-btn:active { transform: scale(.96); }
+.demo-btn[aria-busy='true'] { opacity: .7; cursor: progress; }
+.demo-btn .ico { width: 20px; height: 20px; }
+.demo-none { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 13.5px; font-weight: 600; pointer-events: none; }
+.pose > .demo-btn, .pose > .demo-none { position: absolute; top: 4px; right: 4px; z-index: 1; }
+.pose > .demo-none { top: 10px; right: 10px; }
+.pose.has-demo .pose-dots { left: 12px; right: auto; top: 12px; }
+.sheet-head > .demo-btn { flex: none; }
+.d3-head.sheet-head { grid-template-columns: minmax(0, 1fr) auto auto; }
+.d3-head > .demo-btn[hidden] { display: none; }
+
+.d3-sheet .sheet-panel { max-height: 96dvh; }
+.d3 { animation: d3-in .38s var(--spring) both; }
+@keyframes d3-in { from { scale: .97; opacity: 0; } }
+.d3 { display: flex; flex-direction: column; gap: var(--s3); }
+.d3[hidden], .d3 [hidden] { display: none; }
+.d3-stage { position: relative; flex: none; height: clamp(260px, 44dvh, 460px); border-radius: var(--r); border: 1px solid var(--line); background: var(--plate); overflow: hidden; }
+.d3-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.d3-state { position: absolute; inset: 0; margin: auto; width: fit-content; max-width: calc(100% - 32px); height: fit-content; display: flex; flex-direction: column; align-items: center; gap: var(--s2); padding: var(--s3) var(--s4); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); text-align: center; font-size: 15.5px; }
+.d3-side { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+.d3-side h3 { margin-bottom: var(--s2); }
+.d3-side section > p { margin-top: var(--s2); }
+.d3-controls { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.d3-controls .btn { flex: 1 1 auto; padding-inline: var(--s3); font-size: 15.5px; }
+.d3-controls .btn[aria-pressed='true'] { background: var(--sage); border-color: var(--sage); color: var(--on-sage); }
+.d3-muscle { display: inline-flex; align-items: center; gap: var(--s2); font-size: 15px; padding-inline: 12px; }
+.d3-muscle i { width: 12px; height: 12px; border-radius: 50%; background: #c9461c; opacity: calc(.45 + .55 * var(--share)); }
+.d3-muscle[aria-pressed='true'] i { background: currentColor; }
+.d3-note { font-size: 15px; }
+
+@media (orientation: landscape) and (max-height: 599px), (min-width: 900px) {
+  .d3-sheet { max-width: 960px; }
+  .d3-sheet .sheet-panel { max-height: 100dvh; }
+  .d3-sheet .grabber { display: none; }
+  .d3-sheet .sheet-head { padding-block: 6px; }
+  .d3-sheet .sheet-body { padding-bottom: calc(var(--s3) + env(safe-area-inset-bottom)); }
+  .d3 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .d3-stage { position: sticky; top: 0; height: calc(100dvh - 84px); max-height: 720px; }
+}

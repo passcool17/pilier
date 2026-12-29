@@ -59,12 +59,12 @@ for (const [w, h, scheme] of [[412, 915, 'light'], [412, 915, 'dark'], [915, 412
     await tab.waitForLoadState(); ok(tab.url() === URL_S && await tab.evaluate(() => window.opener === null), id + ' nouvel onglet ' + tab.url()); await tab.close();
     await ctx.unroute(URL_S + '**');
     await page.goto(BASE); await page.evaluate(() => navigator.serviceWorker.ready);
-    await page.waitForFunction(async () => (await caches.keys()).includes('pilier-v2.2.2'));
+    await page.waitForFunction(async () => (await caches.keys()).includes('pilier-v2.3.0'));
     await page.reload(); await page.locator('h1').waitFor();
     await ctx.setOffline(true);
     await page.reload(); await page.getByTestId('sadhana-link').waitFor();
     await page.getByRole('button', { name: 'Réglages', exact: true }).click();
-    ok((await page.locator('dialog .about').textContent()).includes('Pilier 2.2.2'), id + ' hors ligne : version');
+    ok((await page.locator('dialog .about').textContent()).includes('Pilier 2.3.0'), id + ' hors ligne : version');
   }
   await ctx.close();
 }
